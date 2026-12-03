@@ -24,6 +24,9 @@ export function SectionHeader({
       ? "text-white"
       : "text-[#1C272B]";
 
+  const boldTitleColor =
+    theme === "orange" ? "text-[#1C272B]" : "text-[#F95E17]";
+
   const subColor =
     theme === "dark"
       ? "text-slate-300"
@@ -44,7 +47,7 @@ export function SectionHeader({
         className={`font-heading text-[24px] sm:text-[28px] tracking-wide uppercase leading-tight ${titleColor}`}
       >
         <span className="font-light">{headingLight} </span>
-        <span className="font-extrabold">{headingBold}</span>
+        <span className={`font-extrabold ${boldTitleColor}`}>{headingBold}</span>
       </h2>
       {subCaption && (
         <p

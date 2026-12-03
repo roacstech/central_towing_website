@@ -8,8 +8,11 @@ import {
   SERVICES_LIST,
 } from "@/data/centralTowingContent";
 import { SectionHeader } from "@/components/SectionHeader";
+import { useScrollReveal } from "@/lib/useScrollReveal";
 
 export function TeamAndQuoteBand() {
+  const { ref: sectionRef, isVisible } = useScrollReveal<HTMLElement>(0.1);
+
   const [applyOpen, setApplyOpen] = useState(false);
   const [applySubmitted, setApplySubmitted] = useState(false);
   const [applicantName, setApplicantName] = useState("");
@@ -38,37 +41,49 @@ export function TeamAndQuoteBand() {
   };
 
   const inputCls =
-    "w-full border border-white/15 bg-[#141C20] px-3.5 py-2.5 text-[13px] text-white placeholder:text-slate-400 focus:border-[#F95E17] focus:outline-none";
+    "w-full border border-white/15 bg-[#141C20] px-3.5 py-2.5 text-[13px] text-white placeholder:text-slate-400 transition-all duration-200 ease-out hover:border-white/30 focus:border-[#F95E17] focus:bg-[#192328] focus:shadow-[0_0_0_3px_rgba(249,94,23,0.18)] focus:outline-none";
 
   return (
-    <section id="quote" className="relative bg-[#1C272B]">
-      {/* Centered Hanging Tow Hook Emblem on Seam */}
+    <section
+      id="quote"
+      ref={sectionRef}
+      className="relative overflow-hidden bg-[#1C272B]"
+    >
+      {/* Centered Hanging Realistic Tow Hook Placed Flush Inside Top Edge with Lower, Sway & Hover Animation */}
       <div
-        className="pointer-events-none absolute -top-6 left-1/2 z-20 -translate-x-1/2"
+        className="pointer-events-auto absolute top-0 left-1/2 z-20 -translate-x-1/2 cursor-grab active:cursor-grabbing"
         aria-hidden="true"
       >
-        <div className="flex h-14 w-14 items-center justify-center rounded-full border-4 border-white bg-[#1C272B] shadow-md">
-          <svg
-            viewBox="0 0 64 64"
-            className="h-8 w-8"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <circle cx="32" cy="14" r="6" stroke="#F95E17" strokeWidth="4" />
-            <path
-              d="M32 20V29C32 32 39 33 41 39C43 45 38 52 31 52C24 52 20 46 22 40"
-              stroke="#60A5FA"
-              strokeWidth="4.5"
-              strokeLinecap="round"
+        <div
+          className={`transform-gpu transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isVisible
+              ? "translate-y-0 opacity-100"
+              : "-translate-y-full opacity-0"
+          }`}
+        >
+          <div className="hook-hover-target">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/tow-hook.png"
+              alt=""
+              draggable={false}
+              className="animate-hook-sway h-24 w-auto select-none object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,0.45)] sm:h-28"
             />
-          </svg>
+          </div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2">
         {/* Left Orange (#F95E17) Panel: JOIN OUR TEAM */}
-        <div className="bg-[#F95E17] px-6 py-16 text-white sm:px-12 lg:py-20">
-          <div className="mx-auto max-w-lg text-center lg:ml-auto lg:mr-6">
+        <div className="bg-[#F95E17] px-6 pt-28 pb-16 text-white sm:px-12 sm:pt-32 lg:py-20">
+          <div
+            style={{ transitionDelay: isVisible ? "80ms" : "0ms" }}
+            className={`mx-auto max-w-lg text-center transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:ml-auto lg:mr-6 ${
+              isVisible
+                ? "translate-y-0 opacity-100"
+                : "translate-y-8 opacity-0"
+            }`}
+          >
             <SectionHeader
               headingLight={CAREERS_COPY.headingLight}
               headingBold={CAREERS_COPY.headingBold}
@@ -93,7 +108,7 @@ export function TeamAndQuoteBand() {
                 setApplySubmitted(false);
                 setApplyOpen(true);
               }}
-              className="mt-7 inline-flex cursor-pointer items-center justify-center bg-[#1C272B] px-7 py-3 font-heading text-[12px] font-bold uppercase tracking-[0.12em] text-white shadow-md transition-colors hover:bg-[#141C20]"
+              className="mt-7 inline-flex cursor-pointer items-center justify-center bg-[#1C272B] px-7 py-3 font-heading text-[12px] font-bold uppercase tracking-[0.12em] text-white shadow-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#141C20] hover:shadow-[0_10px_24px_rgba(0,0,0,0.3)] active:translate-y-0"
             >
               APPLY TODAY
             </button>
@@ -102,7 +117,14 @@ export function TeamAndQuoteBand() {
 
         {/* Right Charcoal (#1C272B) Panel: GET A QUOTE */}
         <div className="bg-[#1C272B] px-6 py-16 text-white sm:px-12 lg:py-20">
-          <div className="mx-auto max-w-lg lg:ml-6 lg:mr-auto">
+          <div
+            style={{ transitionDelay: isVisible ? "160ms" : "0ms" }}
+            className={`mx-auto max-w-lg transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:ml-6 lg:mr-auto ${
+              isVisible
+                ? "translate-y-0 opacity-100"
+                : "translate-y-8 opacity-0"
+            }`}
+          >
             <SectionHeader
               headingLight="GET A"
               headingBold="QUOTE"
@@ -113,7 +135,7 @@ export function TeamAndQuoteBand() {
             />
 
             {quoteSubmitted ? (
-              <div className="mt-7 rounded border border-[#1D5FD6]/50 bg-[#141C20] p-6 text-center space-y-3">
+              <div className="animate-modal-pop mt-7 rounded border border-[#1D5FD6]/50 bg-[#141C20] p-6 text-center space-y-3">
                 <CheckCircle2 className="mx-auto h-9 w-9 text-[#F95E17]" />
                 <h3 className="font-heading text-[16px] font-bold text-white">
                   Quote Request Prepared for {fullName}
@@ -208,15 +230,15 @@ export function TeamAndQuoteBand() {
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                   <button
                     type="submit"
-                    className="inline-flex cursor-pointer items-center justify-center bg-[#F95E17] px-8 py-3 font-heading text-[12px] font-extrabold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#DF4C09]"
+                    className="inline-flex cursor-pointer items-center justify-center bg-[#F95E17] px-8 py-3 font-heading text-[12px] font-extrabold uppercase tracking-[0.12em] text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#DF4C09] hover:shadow-[0_10px_24px_rgba(249,94,23,0.35)] active:translate-y-0"
                   >
                     SUBMIT NOW
                   </button>
                   <a
                     href={CENTRAL_TOWING_INFO.phoneHref}
-                    className="inline-flex items-center gap-1.5 bg-[#1D5FD6] px-6 py-3 font-heading text-[12px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#1749A8]"
+                    className="group inline-flex items-center gap-1.5 bg-[#1D5FD6] px-6 py-3 font-heading text-[12px] font-bold uppercase tracking-[0.1em] text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#1749A8] hover:shadow-[0_10px_24px_rgba(29,95,214,0.35)] active:translate-y-0"
                   >
-                    <PhoneCall className="h-3.5 w-3.5" />
+                    <PhoneCall className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-12" />
                     Call Now
                   </a>
                 </div>
@@ -238,8 +260,8 @@ export function TeamAndQuoteBand() {
 
       {/* Career Application Modal */}
       {applyOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-md border border-slate-700 bg-[#1C272B] p-6 text-white shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-[2px]">
+          <div className="animate-modal-pop w-full max-w-md border border-slate-700 bg-[#1C272B] p-6 text-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
                 <h3 className="font-heading text-[16px] font-bold uppercase text-white">

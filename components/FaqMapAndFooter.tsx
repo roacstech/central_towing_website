@@ -1,408 +1,396 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
-  CheckCircle2,
   Clock,
-  ExternalLink,
-  Globe,
+  Mail,
   MapPin,
   Minus,
   PhoneCall,
   Plus,
-  Send,
 } from "lucide-react";
 import {
   CENTRAL_TOWING_INFO,
   FAQS_LIST,
-  SERVICE_AREA_PINS,
 } from "@/data/centralTowingContent";
 import { SectionHeader } from "@/components/SectionHeader";
+import { useScrollReveal } from "@/lib/useScrollReveal";
 
-export function FaqMapAndFooter() {
-  const [openFaqId, setOpenFaqId] = useState<string>(FAQS_LIST[0].id);
-  const [selectedPinName, setSelectedPinName] = useState<string>(
-    SERVICE_AREA_PINS.find((p) => p.isPrimary)?.name || "St. Cloud HQ"
-  );
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterDone, setNewsletterDone] = useState(false);
+export function FaqSection() {
+  const { ref: faqsRef, isVisible: faqsVisible } =
+    useScrollReveal<HTMLElement>(0.08);
 
-  const selectedPin =
-    SERVICE_AREA_PINS.find((p) => p.name === selectedPinName) ||
-    SERVICE_AREA_PINS[0];
-
-  const handleNewsletter = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newsletterEmail.trim()) return;
-    setNewsletterDone(true);
-    setNewsletterEmail("");
-  };
+  const [openFaqId, setOpenFaqId] = useState<string>("");
 
   return (
-    <>
-      {/* Band 9: Regional Service Area Map (Left) + GENERAL FAQS Accordion (Right) */}
-      <section id="faqs" className="bg-white py-16 sm:py-20">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 px-4 sm:px-6 lg:grid-cols-12">
-          {/* Left: Clean Light Gray Coverage Map with Blue River & Orange/Dark Interactive Pins */}
-          <div className="lg:col-span-6">
-            <div className="rounded border border-slate-200 bg-[#F7F9FC] p-5">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                <div>
-                  <div className="font-heading text-[13px] font-bold uppercase tracking-wider text-[#1C272B]">
-                    Greater St. Cloud Coverage Area
-                  </div>
-                  <div className="text-[11.5px] text-slate-500">
-                    Central Minnesota • I-94, Hwy 10 &amp; Hwy 15 Corridors
-                  </div>
-                </div>
-                <span className="inline-flex items-center gap-1 rounded bg-[#1D5FD6] px-2.5 py-1 text-[10px] font-extrabold uppercase text-white">
-                  <MapPin className="h-3 w-3" />
-                  5+ Cities
-                </span>
-              </div>
+    <section
+      id="faqs"
+      ref={faqsRef}
+      className="overflow-hidden bg-white py-16 sm:py-24"
+    >
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16">
+        {/* Left: Same SectionHeader Style, Hairline Accordion, Contact Us Link */}
+        <div
+          className={`lg:col-span-6 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            faqsVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-8 opacity-0"
+          }`}
+        >
+          <SectionHeader
+            headingLight="FREQUENTLY ASKED"
+            headingBold="QUESTIONS"
+            subCaption="ANSWERS FROM CENTRALTOWING.NET — DISPATCH, VEHICLES & PRICING"
+            align="left"
+            theme="light"
+            accent="blue"
+          />
 
-              <div className="relative mt-4 h-72 w-full overflow-hidden rounded bg-[#EDF2F7] border border-slate-200/80">
-                <svg
-                  viewBox="0 0 600 320"
-                  className="h-full w-full"
-                  aria-label="Central Towing St. Cloud Service Area Map"
+          <div className="mt-6">
+            {FAQS_LIST.map((faq) => {
+              const isOpen = openFaqId === faq.id;
+              return (
+                <div
+                  key={faq.id}
+                  className="border-b border-slate-200"
                 >
-                  <path
-                    d="M40,60 Q170,25 320,45 T560,85 L575,260 Q400,295 250,275 T45,235 Z"
-                    fill="#E2E8F0"
-                  />
-                  {/* Mississippi River in Complementary Brand Blue */}
-                  <path
-                    d="M275,15 C285,95 310,145 305,215 C302,255 325,285 350,310"
-                    fill="none"
-                    stroke="#93C5FD"
-                    strokeWidth="9"
-                    strokeLinecap="round"
-                  />
-                  {/* Highway Corridors */}
-                  <path
-                    d="M35,140 L315,172 L565,245"
-                    fill="none"
-                    stroke="#FFFFFF"
-                    strokeWidth="4"
-                    strokeDasharray="6 4"
-                  />
-                  <path
-                    d="M280,25 L312,170 L395,295"
-                    fill="none"
-                    stroke="#FFFFFF"
-                    strokeWidth="3.5"
-                  />
-                  <path
-                    d="M240,285 L295,168 L260,30"
-                    fill="none"
-                    stroke="#FFFFFF"
-                    strokeWidth="3"
-                  />
-                  <text
-                    x="105"
-                    y="138"
-                    fill="#1D5FD6"
-                    fontSize="11"
-                    fontWeight="700"
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqId(isOpen ? "" : faq.id)}
+                    className="group flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left transition-colors"
                   >
-                    I-94 CORRIDOR
-                  </text>
-                  <text
-                    x="365"
-                    y="90"
-                    fill="#1D5FD6"
-                    fontSize="11"
-                    fontWeight="700"
-                  >
-                    HWY 10
-                  </text>
-                </svg>
-
-                {SERVICE_AREA_PINS.map((pin) => {
-                  const isSelected = pin.name === selectedPin.name;
-                  return (
-                    <button
-                      key={pin.name}
-                      type="button"
-                      onClick={() => setSelectedPinName(pin.name)}
-                      style={{
-                        left: `${pin.xPercent}%`,
-                        top: `${pin.yPercent}%`,
-                      }}
-                      className="group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer focus:outline-none"
-                    >
-                      <span
-                        className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-bold shadow-sm transition-all ${
-                          isSelected
-                            ? "bg-[#1C272B] text-white ring-2 ring-[#F95E17]"
-                            : pin.isPrimary
-                            ? "bg-[#F95E17] text-white"
-                            : "bg-white text-[#1C272B] hover:bg-[#1D5FD6] hover:text-white"
-                        }`}
-                      >
-                        <span
-                          className={`h-2 w-2 rounded-full ${
-                            isSelected ? "bg-[#F95E17]" : "bg-[#1D5FD6]"
-                          }`}
-                        />
-                        {pin.name}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-[12px] text-slate-600">
-                <span>
-                  <strong className="text-[#1C272B]">{selectedPin.name}:</strong>{" "}
-                  {selectedPin.note}
-                </span>
-                <span className="text-[11px] font-semibold text-[#1D5FD6]">
-                  Click a city pin to inspect
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: GENERAL FAQS Interactive Accordion (#F95E17 Active + #1D5FD6 Toggles) */}
-          <div className="lg:col-span-6">
-            <SectionHeader
-              headingLight="GENERAL"
-              headingBold="FAQS"
-              subCaption="ANSWERS FROM CENTRALTOWING.NET — DISPATCH, VEHICLES & PRICING"
-              align="left"
-              theme="light"
-              accent="blue"
-            />
-
-            <div className="mt-6 space-y-2.5">
-              {FAQS_LIST.map((faq) => {
-                const isOpen = openFaqId === faq.id;
-                return (
-                  <div
-                    key={faq.id}
-                    className="overflow-hidden border border-slate-200 bg-white"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaqId(isOpen ? "" : faq.id)}
-                      className={`flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left transition-colors ${
-                        isOpen
-                          ? "bg-[#F95E17] text-white"
-                          : "bg-white text-[#1C272B] hover:bg-slate-50"
+                    <span className="font-heading text-[15px] font-bold leading-snug text-[#1C272B] transition-colors group-hover:text-[#1D5FD6]">
+                      {faq.question}
+                    </span>
+                    <span
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1D5FD6] text-white transition-all duration-300 group-hover:bg-[#1749A8] ${
+                        isOpen ? "scale-105" : ""
                       }`}
                     >
-                      <span className="font-heading text-[13px] font-bold">
-                        {faq.question}
-                      </span>
-                      <span
-                        className={`ml-3 flex h-6 w-6 shrink-0 items-center justify-center rounded-sm ${
-                          isOpen
-                            ? "bg-[#1C272B] text-white"
-                            : "bg-[#1D5FD6] text-white"
-                        }`}
-                      >
-                        {isOpen ? (
-                          <Minus className="h-3.5 w-3.5" />
-                        ) : (
-                          <Plus className="h-3.5 w-3.5" />
-                        )}
-                      </span>
-                    </button>
+                      {isOpen ? (
+                        <Minus className="h-3.5 w-3.5" strokeWidth={2.75} />
+                      ) : (
+                        <Plus className="h-3.5 w-3.5" strokeWidth={2.75} />
+                      )}
+                    </span>
+                  </button>
 
-                    {isOpen && (
-                      <div className="border-t border-slate-100 bg-white px-4 py-3.5 text-[13px] leading-relaxed text-slate-600">
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pb-4 pr-10 text-[14px] leading-relaxed text-slate-500">
                         {faq.answer}
-                      </div>
-                    )}
+                      </p>
+                    </div>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="mt-6 text-[13.5px] text-slate-500">
+            Still have any questions?{" "}
+            <Link
+              href="/contact"
+              className="font-semibold text-[#1D5FD6] transition-colors hover:text-[#F95E17]"
+            >
+              Contact us
+            </Link>
+          </p>
+        </div>
+
+        {/* Right: Watermark-Free Central Towing Operator & Fleet Portrait */}
+        <div
+          style={{
+            transitionDelay: faqsVisible ? "140ms" : "0ms",
+          }}
+          className={`lg:col-span-6 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            faqsVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-8 opacity-0"
+          }`}
+        >
+          <div className="relative mx-auto aspect-[4/3] w-full max-w-[540px] overflow-hidden rounded-2xl bg-slate-100 shadow-sm lg:ml-auto lg:mr-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/faq-roadside-support.jpg"
+              alt="Central Towing operator standing in front of Central Towing truck"
+              className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
+            />
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* Band 10: Orange (#F95E17) / Charcoal (#1C272B) / Blue (#1D5FD6) Updates Bar */}
-      <section className="bg-gradient-to-r from-[#F95E17] via-[#1C272B] to-[#1D5FD6] text-white">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center md:grid-cols-3">
-          <div className="bg-[#F95E17] px-4 py-4 text-center md:text-left">
-            <div className="font-heading text-[12.5px] font-extrabold uppercase tracking-wider text-white">
-              Subscribe For Updates
-            </div>
-            <div className="text-[11px] font-semibold text-white/90">
-              Winter Roadside Alerts &amp; Central MN Fleet News
-            </div>
-          </div>
+export function FooterSection() {
+  const { ref: footerRef, isVisible: footerVisible } =
+    useScrollReveal<HTMLElement>(0.08);
 
-          <div className="flex justify-center bg-[#1C272B] md:bg-transparent">
-            {newsletterDone ? (
-              <div className="clip-trapezoid-down flex w-full max-w-[380px] items-center justify-center gap-2 bg-[#1C272B] px-8 py-4 text-[12px] font-bold text-[#F95E17]">
-                <CheckCircle2 className="h-4 w-4" />
-                Subscribed for Central Towing updates!
-              </div>
-            ) : (
-              <form
-                onSubmit={handleNewsletter}
-                className="clip-trapezoid-down flex w-full max-w-[380px] items-center bg-[#1C272B] px-8 py-3.5"
-              >
-                <input
-                  type="email"
-                  required
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="Enter Email Address"
-                  className="w-full bg-transparent text-[12.5px] text-white placeholder:text-slate-400 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe"
-                  className="ml-2 flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F95E17] text-white hover:bg-[#DF4C09]"
-                >
-                  <Send className="h-3.5 w-3.5" />
-                </button>
-              </form>
-            )}
-          </div>
+  return (
+    <footer
+      ref={footerRef}
+      className="relative overflow-hidden border-t border-white/10 bg-[#2C2E45] text-slate-200"
+    >
+      {/* Subtle Decorative Ring Watermark Matching Footer Reference Geometry */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -bottom-44 h-[380px] w-[380px] rounded-full border-[54px] border-white/[0.04] sm:right-24 sm:-bottom-48 sm:h-[460px] sm:w-[460px] sm:border-[68px]"
+      />
 
-          <div className="bg-[#1D5FD6] px-4 py-4 text-center md:text-right">
-            <div className="font-heading text-[12.5px] font-extrabold uppercase tracking-wider text-white">
-              Upfront 24/7 Dispatch
-            </div>
-            <div className="text-[11px] font-semibold text-white/90">
-              Call {CENTRAL_TOWING_INFO.phoneDisplay} Any Time
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Band 11: Dark #1C272B 4-Column Footer */}
-      <footer className="bg-[#1C272B] text-slate-300">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-9 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-          {/* Col 1: Uploaded Central Towing Logo + About */}
-          <div className="space-y-4">
+      <div
+        className={`relative z-10 mx-auto max-w-6xl px-4 pt-16 pb-10 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6 sm:pt-20 sm:pb-12 ${
+          footerVisible
+            ? "translate-y-0 opacity-100"
+            : "translate-y-7 opacity-0"
+        }`}
+      >
+        <div className="grid grid-cols-1 items-start gap-10 sm:grid-cols-2 lg:grid-cols-12">
+          {/* Col 1: Original Central Towing Logo + Summary */}
+          <div className="lg:col-span-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/central-towing-logo-dark.png"
               alt="Central Towing Logo"
-              className="h-12 w-auto object-contain"
+              className="h-20 w-auto object-contain sm:h-24"
             />
-            <p className="text-[12.5px] leading-relaxed text-slate-400">
-              Serving St. Cloud, Minnesota and neighboring communities since{" "}
-              {CENTRAL_TOWING_INFO.operatingSince} with 24/7 light and
-              medium-duty towing, accident recovery, and transparent upfront
-              pricing.
+            <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-slate-300">
+              24/7 towing and roadside assistance serving St. Cloud and
+              surrounding Minnesota communities.
             </p>
           </div>
 
-          {/* Col 2: USEFUL LINKS */}
-          <div>
-            <h4 className="font-heading text-[13px] font-bold uppercase tracking-wider text-white">
-              Useful Links
-            </h4>
-            <div className="mt-2 h-[2px] w-7 bg-[#F95E17]" />
-            <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-[12.5px] text-slate-400">
-              <a href="#home" className="hover:text-[#F95E17]">
-                Home
-              </a>
-              <a href="#offer" className="hover:text-[#F95E17]">
-                What We Offer
-              </a>
-              <a href="#services" className="hover:text-[#F95E17]">
-                Our Services
-              </a>
-              <a href="#quote" className="hover:text-[#F95E17]">
-                Join Our Team
-              </a>
-              <a href="#quote" className="hover:text-[#60A5FA]">
-                Get a Quote
-              </a>
-              <a href="#blog" className="hover:text-[#60A5FA]">
-                Guides
-              </a>
-              <a href="#reviews" className="hover:text-[#60A5FA]">
-                Reviews
-              </a>
-              <a href="#faqs" className="hover:text-[#60A5FA]">
-                General FAQs
-              </a>
-            </div>
+          {/* Col 2: Services */}
+          <div className="lg:col-span-3">
+            <h3 className="font-serif text-[16px] font-bold text-white">
+              Services
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-[14px] text-slate-300">
+              <li>
+                <Link
+                  href="/services/light-duty-towing"
+                  className="transition-colors hover:text-[#F95E17]"
+                >
+                  Light-Duty Towing
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/medium-duty-towing"
+                  className="transition-colors hover:text-[#F95E17]"
+                >
+                  Medium-Duty Towing
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/accident-recovery"
+                  className="transition-colors hover:text-[#F95E17]"
+                >
+                  Accident Recovery &amp; Winch-Outs
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/jump-starts-tire-changes"
+                  className="transition-colors hover:text-[#F95E17]"
+                >
+                  Jump-Starts &amp; Tire Changes
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/lockouts-fuel-delivery"
+                  className="transition-colors hover:text-[#F95E17]"
+                >
+                  Lockouts &amp; Fuel Delivery
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/motorcycle-towing"
+                  className="transition-colors hover:text-[#F95E17]"
+                >
+                  Motorcycle Towing
+                </Link>
+              </li>
+            </ul>
           </div>
 
-          {/* Col 3: GET IN TOUCH */}
-          <div>
-            <h4 className="font-heading text-[13px] font-bold uppercase tracking-wider text-white">
-              Get In Touch
-            </h4>
-            <div className="mt-2 h-[2px] w-7 bg-[#1D5FD6]" />
-            <ul className="mt-4 space-y-2.5 text-[12.5px] text-slate-400">
+          {/* Col 3: Company */}
+          <div className="lg:col-span-2">
+            <h3 className="font-serif text-[16px] font-bold text-white">
+              Company
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-[14px] text-slate-300">
+              <li>
+                <Link
+                  href="/about"
+                  className="transition-colors hover:text-[#F95E17]"
+                >
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#coverage"
+                  className="transition-colors hover:text-[#F95E17]"
+                >
+                  Service Area
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="transition-colors hover:text-[#F95E17]"
+                >
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#faqs"
+                  className="transition-colors hover:text-[#F95E17]"
+                >
+                  FAQ
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/privacy-policy"
+                  className="transition-colors hover:text-[#F95E17]"
+                >
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/terms-of-service"
+                  className="transition-colors hover:text-[#F95E17]"
+                >
+                  Terms of Service
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 4: Contact */}
+          <div className="lg:col-span-3">
+            <h3 className="font-serif text-[16px] font-bold text-white">
+              Contact
+            </h3>
+            <ul className="mt-4 space-y-3 text-[14px] text-slate-300">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F95E17]" />
                 <span>{CENTRAL_TOWING_INFO.address}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <PhoneCall className="h-4 w-4 shrink-0 text-[#60A5FA]" />
+                <PhoneCall className="h-4 w-4 shrink-0 text-[#F95E17]" />
                 <a
                   href={CENTRAL_TOWING_INFO.phoneHref}
-                  className="font-semibold text-white hover:text-[#F95E17]"
+                  className="transition-colors hover:text-[#F95E17]"
                 >
                   {CENTRAL_TOWING_INFO.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Clock className="h-4 w-4 shrink-0 text-[#F95E17]" />
-                <span>{CENTRAL_TOWING_INFO.hours}</span>
+                <Mail className="h-4 w-4 shrink-0 text-[#F95E17]" />
+                <a
+                  href="mailto:info@centraltowing.net"
+                  className="transition-colors hover:text-[#F95E17]"
+                >
+                  info@centraltowing.net
+                </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Globe className="h-4 w-4 shrink-0 text-[#60A5FA]" />
-                <a
-                  href={CENTRAL_TOWING_INFO.websiteUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#60A5FA]"
-                >
-                  centraltowing.net
-                  <ExternalLink className="h-3 w-3" />
-                </a>
+                <Clock className="h-4 w-4 shrink-0 text-[#F95E17]" />
+                <span>24/7 Service</span>
               </li>
             </ul>
           </div>
-
-          {/* Col 4: SERVICE AREAS */}
-          <div>
-            <h4 className="font-heading text-[13px] font-bold uppercase tracking-wider text-white">
-              Service Areas
-            </h4>
-            <div className="mt-2 h-[2px] w-7 bg-[#F95E17]" />
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {CENTRAL_TOWING_INFO.primaryAreas.map((city) => (
-                <span
-                  key={city}
-                  className="rounded border border-[#60A5FA]/30 bg-[#141C20] px-2.5 py-1 text-[11.5px] text-slate-200"
-                >
-                  {city}
-                </span>
-              ))}
-            </div>
-            <p className="mt-3 text-[12px] text-slate-400">
-              Major credit/debit cards, cash, digital payments &amp; most major
-              insurance providers accepted.
-            </p>
-          </div>
         </div>
 
-        <div className="border-t border-white/10 bg-[#141C20] py-4 text-center text-[11.5px] text-slate-400">
-          © 2026 {CENTRAL_TOWING_INFO.businessName} •{" "}
-          {CENTRAL_TOWING_INFO.address} • Dispatch:{" "}
+        {/* Centered Social Icon Row Above Horizontal Divider */}
+        <div className="mt-12 flex items-center justify-center gap-3.5">
           <a
-            href={CENTRAL_TOWING_INFO.phoneHref}
-            className="font-semibold text-[#F95E17] hover:underline"
+            href="https://www.facebook.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Central Towing on Facebook"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-black/20 text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#F95E17] hover:bg-[#F95E17] hover:shadow-[0_10px_22px_rgba(249,94,23,0.32)]"
           >
-            {CENTRAL_TOWING_INFO.phoneDisplay}
+            <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z" />
+            </svg>
+          </a>
+
+          <a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Central Towing on Instagram"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-black/20 text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#F95E17] hover:bg-[#F95E17] hover:shadow-[0_10px_22px_rgba(249,94,23,0.32)]"
+          >
+            <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+              <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+
+          <a
+            href="https://x.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Central Towing on X"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-black/20 text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#F95E17] hover:bg-[#F95E17] hover:shadow-[0_10px_22px_rgba(249,94,23,0.32)]"
+          >
+            <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+              <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+            </svg>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Central Towing on LinkedIn"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-black/20 text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#F95E17] hover:bg-[#F95E17] hover:shadow-[0_10px_22px_rgba(249,94,23,0.32)]"
+          >
+            <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true">
+              <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A1.97 1.97 0 1 0 5.25 7.44 1.97 1.97 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.15 8.22 14.37 8.22 13.45 9.2 13.0 9.93V8.5H9.64C9.68 9.52 9.64 19.5 9.64 19.5H13.0V13.36C13.0 13.03 13.02 12.7 13.12 12.46 13.39 11.79 14.0 11.1 15.03 11.1 16.37 11.1 17.06 12.12 17.06 13.62V19.5H20.44V13.02Z" />
+            </svg>
           </a>
         </div>
-      </footer>
-    </>
+
+        {/* Bottom Hairline Divider & Copyright + ROACS CORPORATION Credit Row */}
+        <div className="mt-7 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 text-[12.5px] text-slate-300 md:flex-row">
+          <div>
+            &copy; 2026 {CENTRAL_TOWING_INFO.businessName}. All rights reserved.
+          </div>
+
+          <div className="text-center md:text-right">
+            Developed and maintained by{" "}
+            <a
+              href="https://roacs.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold tracking-wide text-white decoration-white/30 underline-offset-4 transition-colors hover:text-[#F95E17] hover:decoration-[#F95E17]"
+            >
+              Roacs Corporation
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }

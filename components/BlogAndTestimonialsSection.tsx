@@ -1,100 +1,118 @@
 "use client";
 
-import React, { useState } from "react";
-import { ChevronLeft, ChevronRight, Quote, X } from "lucide-react";
-import {
-  BLOG_GUIDES,
-  BlogArticle,
-  TESTIMONIALS,
-} from "@/data/centralTowingContent";
+import React, { useEffect, useRef } from "react";
+import { Star } from "lucide-react";
+import { TESTIMONIALS, TestimonialItem } from "@/data/centralTowingContent";
+import { RecentRecoveriesGallery } from "@/components/RecentRecoveriesGallery";
 import { SectionHeader } from "@/components/SectionHeader";
+import { useScrollReveal } from "@/lib/useScrollReveal";
+
+function ReviewCard({
+  item,
+  onHoverChange,
+}: {
+  item: TestimonialItem;
+  onHoverChange: (hovered: boolean) => void;
+}) {
+  return (
+    <article
+      onMouseEnter={() => onHoverChange(true)}
+      onMouseLeave={() => onHoverChange(false)}
+      className="group/card relative flex h-[232px] w-[320px] shrink-0 cursor-pointer flex-col justify-between rounded-2xl bg-white p-6 text-left shadow-[0_12px_30px_rgba(0,0,0,0.28)] transform-gpu transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:h-[294px] hover:pt-7 hover:pb-8 hover:shadow-[0_24px_48px_rgba(0,0,0,0.44)] sm:w-[345px]"
+    >
+      <div>
+        {/* Animated Header: Horizontal at rest -> Stacked Vertically on hover */}
+        <div className="relative h-10 transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:h-[82px]">
+          <div className="h-10 w-10 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={item.avatar}
+              alt={`${item.author} avatar`}
+              className="h-full w-full object-cover"
+            />
+          </div>
+
+          <div className="absolute top-0 left-0 inline-flex items-center whitespace-nowrap rounded-md bg-slate-100 px-2.5 py-1 text-[12px] translate-x-[52px] translate-y-[6px] transform-gpu transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:translate-x-0 group-hover/card:translate-y-[50px]">
+            <span className="font-semibold text-[#1C272B]">{item.author},</span>
+            <span className="ml-1 text-slate-500">{item.sourceLabel}</span>
+          </div>
+        </div>
+
+        {/* Review Text: Uniform clamp + muted at rest -> High contrast on hover */}
+        <blockquote className="mt-4 line-clamp-3 text-[13.5px] leading-relaxed text-slate-500 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:mt-5 group-hover/card:line-clamp-4 group-hover/card:text-[#1C272B]">
+          &ldquo;{item.quote}&rdquo;
+        </blockquote>
+      </div>
+
+      {/* Star Rating Footer */}
+      <div className="flex items-center justify-between pt-3">
+        <div
+          className="flex items-center gap-0.5 text-[#F95E17]"
+          aria-label="5 out of 5 stars"
+        >
+          {Array.from({ length: 5 }).map((_, starIdx) => (
+            <Star
+              key={starIdx}
+              className="h-3.5 w-3.5 fill-[#F95E17] text-[#F95E17]"
+            />
+          ))}
+        </div>
+        <span className="text-[11px] font-medium text-slate-400 transition-colors duration-300 group-hover/card:text-slate-600">
+          Verified Review
+        </span>
+      </div>
+    </article>
+  );
+}
 
 export function BlogAndTestimonialsSection() {
-  const [selectedArticle, setSelectedArticle] = useState<BlogArticle | null>(
-    null
-  );
-  const [activeReviewIdx, setActiveReviewIdx] = useState(0);
+  const { ref: reviewsRef, isVisible } = useScrollReveal<HTMLElement>(0.08);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const isPausedRef = useRef(false);
+  const offsetRef = useRef(0);
 
-  const activeReview = TESTIMONIALS[activeReviewIdx];
+  useEffect(() => {
+    let rafId = 0;
+    let lastTime = performance.now();
+    const speedPxPerSec = 56;
 
-  const handlePrev = () => {
-    setActiveReviewIdx((prev) =>
-      prev === 0 ? TESTIMONIALS.length - 1 : prev - 1
-    );
-  };
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+      lastTime = now;
 
-  const handleNext = () => {
-    setActiveReviewIdx((prev) =>
-      prev === TESTIMONIALS.length - 1 ? 0 : prev + 1
-    );
+      const track = trackRef.current;
+      if (track && !isPausedRef.current) {
+        const halfWidth = track.scrollWidth / 2;
+        if (halfWidth > 0) {
+          offsetRef.current =
+            (offsetRef.current + speedPxPerSec * dt) % halfWidth;
+          track.style.transform = `translate3d(-${offsetRef.current.toFixed(
+            2
+          )}px, 0, 0)`;
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
+  const handleCardHover = (hovered: boolean) => {
+    isPausedRef.current = hovered;
   };
 
   return (
     <>
-      {/* Band 7: OUR BLOG / ROADSIDE GUIDES */}
-      <section id="blog" className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeader
-            headingLight="OUR"
-            headingBold="BLOG"
-            subCaption="ST. CLOUD ROADSIDE DISPATCH GUIDES & SERVICE INSIGHTS"
-            align="center"
-            theme="light"
-            accent="orange"
-          />
+      {/* Band 7: RECENT RECOVERIES GALLERY */}
+      <RecentRecoveriesGallery />
 
-          <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
-            {BLOG_GUIDES.map((post, idx) => (
-              <article
-                key={post.id}
-                className="group flex flex-col overflow-hidden border border-slate-200 bg-white shadow-xs transition-shadow hover:shadow-md"
-              >
-                <div className="relative h-52 w-full overflow-hidden bg-slate-100">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-
-                <div className="flex flex-1 flex-col justify-between p-6 text-center">
-                  <div>
-                    <h3 className="font-heading text-[15px] font-bold leading-snug text-[#1C272B]">
-                      {post.title}
-                    </h3>
-                    <p className="mt-2.5 text-[12.5px] leading-relaxed text-slate-500">
-                      {post.excerpt}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 border-t border-slate-100 pt-3.5">
-                    <div
-                      className={`text-[10.5px] font-bold uppercase tracking-[0.14em] ${
-                        idx === 1 ? "text-[#F95E17]" : "text-[#1D5FD6]"
-                      }`}
-                    >
-                      {post.dateLabel}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedArticle(post)}
-                      className="mt-2 inline-block cursor-pointer text-[11.5px] font-bold uppercase tracking-wider text-[#1C272B] underline decoration-[#F95E17] decoration-2 underline-offset-4 hover:text-[#F95E17]"
-                    >
-                      Read Details
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Band 8: Dark #1C272B Testimonial Carousel with Orange + Blue Glow */}
+      {/* Band 8: Dark #1C272B Auto-Scrolling Reviews Marquee (Equal White Cards + Expand-Down Hover) */}
       <section
         id="reviews"
-        className="relative overflow-hidden bg-[#1C272B] py-16 text-white sm:py-20"
+        ref={reviewsRef}
+        className="scroll-mt-20 relative overflow-hidden bg-[#1C272B] py-16 text-white sm:py-20"
       >
         <div
           className="pointer-events-none absolute inset-0 opacity-20"
@@ -106,106 +124,50 @@ export function BlogAndTestimonialsSection() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6">
-          {/* Centered Circular Badge */}
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#F95E17] bg-[#141C20] ring-4 ring-[#1D5FD6]/30 shadow-lg">
-            <Quote className="h-7 w-7 text-[#F95E17]" />
-          </div>
+        <div
+          className={`relative z-10 mx-auto max-w-6xl px-4 sm:px-6 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-7 opacity-0"
+          }`}
+        >
+          <SectionHeader
+            headingLight="CUSTOMER"
+            headingBold="REVIEWS"
+            subCaption="4.7★ EXPERIENCES ACROSS ST. CLOUD & CENTRAL MINNESOTA"
+            align="left"
+            theme="dark"
+            accent="orange"
+          />
+        </div>
 
-          <div className="text-[15px] tracking-widest text-[#F95E17]">
-            {activeReview.rating}
-          </div>
-
-          <div className="mt-4 flex items-center justify-between gap-3 sm:gap-6">
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous customer review"
-              className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 text-slate-300 transition-colors hover:border-[#F95E17] hover:text-[#F95E17]"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-
-            <blockquote className="text-[14px] sm:text-[16px] italic leading-relaxed text-slate-200">
-              &ldquo;{activeReview.quote}&rdquo;
-            </blockquote>
-
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next customer review"
-              className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 text-slate-300 transition-colors hover:border-[#60A5FA] hover:text-[#60A5FA]"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          </div>
-
-          <div className="mt-5">
-            <div className="font-heading text-[13px] font-bold uppercase tracking-widest text-[#F95E17]">
-              {activeReview.author}
-            </div>
-            <div className="text-[11.5px] text-[#93C5FD]">
-              {activeReview.sourceLabel}
-            </div>
-          </div>
-
-          <div className="mt-5 flex items-center justify-center gap-2">
-            {TESTIMONIALS.map((t, idx) => (
-              <button
-                key={t.id}
-                type="button"
-                aria-label={`Show review ${idx + 1}`}
-                onClick={() => setActiveReviewIdx(idx)}
-                className={`h-2 cursor-pointer rounded-full transition-all ${
-                  idx === activeReviewIdx
-                    ? "w-6 bg-[#F95E17]"
-                    : "w-2 bg-[#60A5FA]/40 hover:bg-[#60A5FA]"
-                }`}
-              />
+        {/* Continuous Smooth Auto-Scrolling Cards Track (Pauses only while hovering a card) */}
+        <div
+          style={{ transitionDelay: isVisible ? "120ms" : "0ms" }}
+          className={`relative z-10 mt-10 w-full overflow-x-clip py-2 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+          }`}
+        >
+          <div
+            ref={trackRef}
+            className="flex min-h-[304px] w-max items-start will-change-transform"
+          >
+            {[0, 1].map((dupIdx) => (
+              <div
+                key={dupIdx}
+                aria-hidden={dupIdx === 1}
+                className="flex shrink-0 items-start gap-5 pr-5"
+              >
+                {TESTIMONIALS.map((item) => (
+                  <ReviewCard
+                    key={`${dupIdx}-${item.id}`}
+                    item={item}
+                    onHoverChange={handleCardHover}
+                  />
+                ))}
+              </div>
             ))}
           </div>
         </div>
       </section>
-
-      {/* Blog Article Reader Modal */}
-      {selectedArticle && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto bg-white shadow-2xl">
-            <div className="relative h-56 w-full bg-[#1C272B]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={selectedArticle.image}
-                alt={selectedArticle.title}
-                className="h-full w-full object-cover"
-              />
-              <button
-                type="button"
-                onClick={() => setSelectedArticle(null)}
-                aria-label="Close article"
-                className="absolute right-3 top-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#1C272B]/85 text-white hover:bg-[#F95E17]"
-              >
-                <X className="h-4.5 w-4.5" />
-              </button>
-            </div>
-            <div className="p-6 space-y-3">
-              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1D5FD6]">
-                {selectedArticle.dateLabel}
-              </div>
-              <h3 className="font-heading text-[20px] font-bold text-[#1C272B]">
-                {selectedArticle.title}
-              </h3>
-              {selectedArticle.fullText.map((para, i) => (
-                <p
-                  key={i}
-                  className="text-[13.5px] leading-relaxed text-slate-600"
-                >
-                  {para}
-                </p>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }
