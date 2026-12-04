@@ -614,16 +614,41 @@ export function CoverageAreaSection() {
               </div>
             )}
 
-            {/* Mobile: Responsive Tap Card Displayed Cleanly Below Map */}
-            {tooltipPin && (
-              <div className="px-4 pt-2 md:hidden">
-                <TooltipCardContent
-                  pin={tooltipPin}
-                  isLocked={Boolean(selectedPin)}
-                  onClear={handleClearSelection}
-                />
+            {/* Mobile/Tablet: Quick-Select City Pills + Responsive Detail Card */}
+            <div className="px-4 pt-3 md:hidden">
+              <div className="flex flex-wrap gap-2">
+                {SERVICE_AREA_PINS.map((pin) => {
+                  const active = selectedPinName === pin.name;
+                  return (
+                    <button
+                      key={pin.name}
+                      type="button"
+                      onClick={() =>
+                        setSelectedPinName(active ? "" : pin.name)
+                      }
+                      aria-pressed={active}
+                      className={`cursor-pointer rounded-full border px-3 py-1.5 text-[11.5px] font-semibold transition-colors ${
+                        active
+                          ? "border-[#F95E17] bg-[#F95E17] text-white"
+                          : "border-slate-300 bg-white text-[#1C272B] hover:border-[#F95E17]"
+                      }`}
+                    >
+                      {pin.name}
+                    </button>
+                  );
+                })}
               </div>
-            )}
+
+              {tooltipPin && (
+                <div className="mt-3">
+                  <TooltipCardContent
+                    pin={tooltipPin}
+                    isLocked={Boolean(selectedPin)}
+                    onClear={handleClearSelection}
+                  />
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>

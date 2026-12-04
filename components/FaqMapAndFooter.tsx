@@ -27,9 +27,9 @@ export function FaqSection() {
     <section
       id="faqs"
       ref={faqsRef}
-      className="overflow-hidden bg-white py-16 sm:py-24"
+      className="overflow-hidden bg-white py-14 sm:py-24"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16">
         {/* Left: Same SectionHeader Style, Hairline Accordion, Contact Us Link */}
         <div
           className={`lg:col-span-6 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -85,7 +85,7 @@ export function FaqSection() {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="pb-4 pr-10 text-[14px] leading-relaxed text-slate-500">
+                      <p className="pb-4 pr-2 text-[14px] leading-relaxed text-slate-500 sm:pr-10">
                         {faq.answer}
                       </p>
                     </div>
@@ -147,20 +147,20 @@ export function FooterSection() {
       />
 
       <div
-        className={`relative z-10 mx-auto max-w-6xl px-4 pt-16 pb-10 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6 sm:pt-20 sm:pb-12 ${
+        className={`relative z-10 mx-auto max-w-6xl px-4 pt-12 pb-8 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6 sm:pt-20 sm:pb-12 ${
           footerVisible
             ? "translate-y-0 opacity-100"
             : "translate-y-7 opacity-0"
         }`}
       >
-        <div className="grid grid-cols-1 items-start gap-10 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-start gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-12">
           {/* Col 1: Original Central Towing Logo + Summary */}
           <div className="lg:col-span-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/central-towing-logo-dark.png"
               alt="Central Towing Logo"
-              className="h-20 w-auto object-contain sm:h-24"
+              className="h-16 w-auto object-contain sm:h-24"
             />
             <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-slate-300">
               24/7 towing and roadside assistance serving St. Cloud and

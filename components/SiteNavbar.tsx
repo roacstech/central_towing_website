@@ -173,6 +173,7 @@ export function SiteNavbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-white transition-colors duration-200 hover:border-white/50 hover:text-white"
           >
@@ -225,14 +226,14 @@ export function SiteNavbar() {
 
       {/* Smooth Animated Mobile Drawer */}
       <div
-        className={`overflow-hidden bg-[#141C20]/98 transition-all duration-300 ease-in-out md:hidden ${
+        className={`bg-[#141C20]/98 transition-all duration-300 ease-in-out md:hidden ${
           mobileOpen
-            ? "max-h-[480px] border-t border-white/10 py-4 opacity-100"
-            : "max-h-0 py-0 opacity-0"
+            ? "max-h-[calc(100dvh-70px)] overflow-y-auto border-t border-white/10 py-4 opacity-100"
+            : "max-h-0 overflow-hidden py-0 opacity-0"
         }`}
       >
-        <div className="px-4">
-          <div className="grid grid-cols-2 gap-3 text-center">
+        <div className="px-4 pb-2">
+          <div className="grid grid-cols-2 gap-2.5 text-center">
             {NAV_LINKS.map((item) => {
               const isActive = item.href === pathname;
               return (
@@ -240,7 +241,7 @@ export function SiteNavbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`rounded border py-2 text-[12px] font-normal uppercase tracking-wider transition-colors ${
+                  className={`rounded border py-2.5 text-[12px] font-normal uppercase tracking-wider transition-colors ${
                     isActive
                       ? "border-[#F95E17] text-[#F95E17]"
                       : "border-white/10 text-slate-200 hover:border-[#F95E17] hover:text-[#F95E17]"
@@ -252,28 +253,29 @@ export function SiteNavbar() {
             })}
           </div>
           <div className="mt-3 rounded-lg border border-white/10 bg-[#1C272B]/70 p-2.5">
-            <div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#F95E17]">
+            <div className="mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#F95E17]">
               Services
             </div>
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
               {SERVICES_LIST.map((service) => (
                 <Link
                   key={service.id}
                   href={`/services/${service.slug}`}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded bg-[#141C20] px-2.5 py-1.5 text-[11px] font-normal text-slate-200 transition-colors hover:text-[#F95E17]"
+                  className="flex items-center justify-between rounded bg-[#141C20] px-3 py-2 text-[12px] font-normal text-slate-200 transition-colors hover:text-[#F95E17]"
                 >
-                  {service.title}
+                  <span>{service.title}</span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                 </Link>
               ))}
             </div>
           </div>
           <a
             href={CENTRAL_TOWING_INFO.phoneHref}
-            className="mt-3 flex items-center justify-center gap-2 rounded-full border border-[#F95E17] bg-[#F95E17] py-2.5 text-[13px] font-extrabold text-white transition-colors hover:bg-[#1C272B]"
+            className="mt-3 flex items-center justify-center gap-2 rounded-full border border-[#F95E17] bg-[#F95E17] px-3 py-2.5 text-center text-[12px] font-extrabold text-white transition-colors hover:bg-[#1C272B] sm:text-[13px]"
           >
-            <PhoneCall className="h-4 w-4" />
-            Call 24/7 Dispatch: {CENTRAL_TOWING_INFO.phoneDisplay}
+            <PhoneCall className="h-4 w-4 shrink-0" />
+            <span>Call 24/7 Dispatch: {CENTRAL_TOWING_INFO.phoneDisplay}</span>
           </a>
         </div>
       </div>

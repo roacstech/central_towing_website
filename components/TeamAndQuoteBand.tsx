@@ -41,7 +41,7 @@ export function TeamAndQuoteBand() {
   };
 
   const inputCls =
-    "w-full border border-white/15 bg-[#141C20] px-3.5 py-2.5 text-[13px] text-white placeholder:text-slate-400 transition-all duration-200 ease-out hover:border-white/30 focus:border-[#F95E17] focus:bg-[#192328] focus:shadow-[0_0_0_3px_rgba(249,94,23,0.18)] focus:outline-none";
+    "w-full border border-white/15 bg-[#141C20] px-3.5 py-2.5 text-[16px] text-white placeholder:text-slate-400 transition-all duration-200 ease-out hover:border-white/30 focus:border-[#F95E17] focus:bg-[#192328] focus:shadow-[0_0_0_3px_rgba(249,94,23,0.18)] focus:outline-none sm:text-[13px]";
 
   return (
     <section
@@ -75,7 +75,7 @@ export function TeamAndQuoteBand() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2">
         {/* Left Orange (#F95E17) Panel: JOIN OUR TEAM */}
-        <div className="bg-[#F95E17] px-6 pt-28 pb-16 text-white sm:px-12 sm:pt-32 lg:py-20">
+        <div className="bg-[#F95E17] px-5 pt-28 pb-14 text-white sm:px-12 sm:pt-32 sm:pb-16 lg:py-20">
           <div
             style={{ transitionDelay: isVisible ? "80ms" : "0ms" }}
             className={`mx-auto max-w-lg text-center transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:ml-auto lg:mr-6 ${
@@ -116,7 +116,7 @@ export function TeamAndQuoteBand() {
         </div>
 
         {/* Right Charcoal (#1C272B) Panel: GET A QUOTE */}
-        <div className="bg-[#1C272B] px-6 py-16 text-white sm:px-12 lg:py-20">
+        <div className="bg-[#1C272B] px-5 py-14 text-white sm:px-12 sm:py-16 lg:py-20">
           <div
             style={{ transitionDelay: isVisible ? "160ms" : "0ms" }}
             className={`mx-auto max-w-lg transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:ml-6 lg:mr-auto ${
@@ -227,16 +227,16 @@ export function TeamAndQuoteBand() {
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <div className="flex flex-col items-stretch justify-center gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
                   <button
                     type="submit"
-                    className="inline-flex cursor-pointer items-center justify-center bg-[#F95E17] px-8 py-3 font-heading text-[12px] font-extrabold uppercase tracking-[0.12em] text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#DF4C09] hover:shadow-[0_10px_24px_rgba(249,94,23,0.35)] active:translate-y-0"
+                    className="inline-flex w-full cursor-pointer items-center justify-center bg-[#F95E17] px-8 py-3 font-heading text-[12px] font-extrabold uppercase tracking-[0.12em] text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#DF4C09] hover:shadow-[0_10px_24px_rgba(249,94,23,0.35)] active:translate-y-0 sm:w-auto"
                   >
                     SUBMIT NOW
                   </button>
                   <a
                     href={CENTRAL_TOWING_INFO.phoneHref}
-                    className="group inline-flex items-center gap-1.5 bg-[#1D5FD6] px-6 py-3 font-heading text-[12px] font-bold uppercase tracking-[0.1em] text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#1749A8] hover:shadow-[0_10px_24px_rgba(29,95,214,0.35)] active:translate-y-0"
+                    className="group inline-flex w-full items-center justify-center gap-1.5 bg-[#1D5FD6] px-6 py-3 font-heading text-[12px] font-bold uppercase tracking-[0.1em] text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#1749A8] hover:shadow-[0_10px_24px_rgba(29,95,214,0.35)] active:translate-y-0 sm:w-auto"
                   >
                     <PhoneCall className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-12" />
                     Call Now
@@ -261,7 +261,7 @@ export function TeamAndQuoteBand() {
       {/* Career Application Modal */}
       {applyOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-[2px]">
-          <div className="animate-modal-pop w-full max-w-md border border-slate-700 bg-[#1C272B] p-6 text-white shadow-2xl">
+          <div className="animate-modal-pop max-h-[90dvh] w-full max-w-md overflow-y-auto border border-slate-700 bg-[#1C272B] p-5 text-white shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
                 <h3 className="font-heading text-[16px] font-bold uppercase text-white">

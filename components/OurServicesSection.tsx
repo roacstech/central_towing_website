@@ -35,7 +35,12 @@ export function OurServicesSection() {
     const firstCard = track.firstElementChild as HTMLElement | null;
     if (!firstCard) return null;
 
-    const gapPx = 20;
+    const computedGap = Number.parseFloat(
+      window.getComputedStyle(track).columnGap ||
+        window.getComputedStyle(track).gap ||
+        "20"
+    );
+    const gapPx = Number.isFinite(computedGap) ? computedGap : 20;
     const stepPx = firstCard.offsetWidth + gapPx;
     const maxOffset = Math.max(0, track.scrollWidth - viewport.clientWidth);
     const computedMaxIdx =
@@ -287,7 +292,7 @@ export function OurServicesSection() {
     <section
       id="services"
       ref={sectionRef}
-      className="scroll-mt-20 bg-white py-16 sm:py-20"
+      className="scroll-mt-20 overflow-hidden bg-white py-14 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div
@@ -304,25 +309,43 @@ export function OurServicesSection() {
             accent="blue"
           />
 
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => slideBy(-1)}
-              disabled={activeIndex <= 0}
-              aria-label="Scroll services left"
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-white text-[#1C272B] shadow-2xs transition-all duration-200 hover:border-[#F95E17] hover:bg-[#F95E17] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-slate-300 disabled:hover:bg-white disabled:hover:text-[#1C272B]"
+          <div className="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
+            <div
+              className="flex items-center gap-1.5 sm:hidden"
+              aria-hidden="true"
             >
-              <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
-            </button>
-            <button
-              type="button"
-              onClick={() => slideBy(1)}
-              disabled={activeIndex >= maxIndex}
-              aria-label="Scroll services right"
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-white text-[#1C272B] shadow-2xs transition-all duration-200 hover:border-[#F95E17] hover:bg-[#F95E17] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-slate-300 disabled:hover:bg-white disabled:hover:text-[#1C272B]"
-            >
-              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-            </button>
+              {Array.from({ length: maxIndex + 1 }).map((_, dotIdx) => (
+                <span
+                  key={dotIdx}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    dotIdx === activeIndex
+                      ? "w-5 bg-[#F95E17]"
+                      : "w-1.5 bg-slate-300"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => slideBy(-1)}
+                disabled={activeIndex <= 0}
+                aria-label="Scroll services left"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-white text-[#1C272B] shadow-2xs transition-all duration-200 hover:border-[#F95E17] hover:bg-[#F95E17] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-slate-300 disabled:hover:bg-white disabled:hover:text-[#1C272B]"
+              >
+                <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+              <button
+                type="button"
+                onClick={() => slideBy(1)}
+                disabled={activeIndex >= maxIndex}
+                aria-label="Scroll services right"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-white text-[#1C272B] shadow-2xs transition-all duration-200 hover:border-[#F95E17] hover:bg-[#F95E17] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-slate-300 disabled:hover:bg-white disabled:hover:text-[#1C272B]"
+              >
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -336,14 +359,14 @@ export function OurServicesSection() {
           onTouchStart={handleTouchStart}
           onClickCapture={handleClickCapture}
           onKeyDown={handleKeyDown}
-          className={`mt-6 touch-pan-y overflow-x-clip py-4 focus:outline-none ${
+          className={`mt-5 touch-pan-y overflow-x-clip py-3 focus:outline-none sm:mt-6 sm:py-4 ${
             isDragging ? "cursor-grabbing select-none" : "cursor-grab"
           }`}
         >
           <div
             ref={trackRef}
             style={{ transform: `translate3d(-${translatePx}px, 0, 0)` }}
-            className={`flex gap-5 transform-gpu ${
+            className={`flex gap-4 transform-gpu sm:gap-5 ${
               isDragging
                 ? "transition-none"
                 : "transition-transform duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -356,7 +379,7 @@ export function OurServicesSection() {
                 style={{
                   transitionDelay: isVisible ? `${idx * 75}ms` : "0ms",
                 }}
-                className={`scroll-mt-24 w-[84%] shrink-0 sm:w-[calc((100%-20px)/2.15)] lg:w-[calc((100%-40px)/3.18)] transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`scroll-mt-24 w-[86%] shrink-0 sm:w-[calc((100%-20px)/2.15)] lg:w-[calc((100%-40px)/3.18)] transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isVisible
                     ? "translate-y-0 opacity-100"
                     : "translate-y-8 opacity-0"

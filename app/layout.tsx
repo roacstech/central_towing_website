@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${montserrat.variable} ${openSans.variable} ${inter.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-white text-slate-800 flex flex-col">
+      <body className="min-h-screen flex flex-col overflow-x-clip bg-white text-slate-800">
         {children}
       </body>
     </html>

@@ -269,14 +269,14 @@ export function ContactEnquiryForm({
   };
 
   const getInputClass = (hasError: boolean) =>
-    `mt-1.5 w-full rounded-md border bg-white px-3.5 py-2.5 text-[14px] text-[#17232C] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
+    `mt-1.5 w-full rounded-md border bg-white px-3.5 py-2.5 text-[16px] text-[#17232C] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 sm:text-[14px] ${
       hasError
         ? "border-red-500 focus:border-red-600 focus:ring-red-500/20"
         : "border-slate-300 hover:border-slate-400 focus:border-[#2767C9] focus:ring-[#2767C9]/15"
     }`;
 
   return (
-    <div className="flex-1 rounded-md border border-slate-200 bg-white p-6 sm:p-8">
+    <div className="flex-1 rounded-md border border-slate-200 bg-white p-5 sm:p-8">
       {submitSuccessMessage && (
         <div
           role="status"
@@ -676,7 +676,7 @@ export function ContactEnquiryForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-[#F26724] px-7 py-3.5 text-[14px] font-semibold tracking-wide text-white transition-colors hover:bg-[#da5719] disabled:cursor-not-allowed disabled:opacity-65"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#F26724] px-7 py-3.5 text-[14px] font-semibold tracking-wide text-white transition-colors hover:bg-[#da5719] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
           >
             {isSubmitting ? (
               <>

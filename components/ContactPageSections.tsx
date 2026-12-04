@@ -18,7 +18,7 @@ export function ContactHeroSection() {
   const { hero } = CONTACT_PAGE_CONTENT;
 
   return (
-    <section className="relative flex min-h-[260px] items-center overflow-hidden bg-[#17232C] pt-28 pb-14 text-[#F5F6F7] sm:min-h-[300px] sm:pt-32 sm:pb-16">
+    <section className="relative flex min-h-[220px] items-center overflow-hidden bg-[#17232C] pt-24 pb-10 text-[#F5F6F7] sm:min-h-[300px] sm:pt-32 sm:pb-16">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={hero.image}
@@ -31,7 +31,7 @@ export function ContactHeroSection() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <h1 className="text-[36px] font-bold leading-[1.1] tracking-tight text-[#F5F6F7] sm:text-[48px] lg:text-[54px]">
+        <h1 className="text-[32px] font-bold leading-[1.1] tracking-tight text-[#F5F6F7] sm:text-[48px] lg:text-[54px]">
           {hero.headlineLead}{" "}
           <span className="text-[#F26724]">{hero.headlineAccent}</span>
         </h1>
@@ -49,7 +49,7 @@ export function ContactEnquirySection() {
     <section
       id="enquiry-form"
       ref={formSectionRef}
-      className="overflow-hidden bg-[#F5F6F7] py-16 text-[#17232C] sm:py-20"
+      className="overflow-hidden bg-[#F5F6F7] py-12 text-[#17232C] sm:py-20"
     >
       <div
         className={`mx-auto max-w-6xl px-4 sm:px-6 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -63,12 +63,12 @@ export function ContactEnquirySection() {
             <span className="h-[2px] w-7 bg-[#2767C9]" />
             <span>{enquirySection.eyebrow}</span>
           </div>
-          <h2 className="mt-3 text-[26px] font-bold leading-tight tracking-tight text-[#17232C] sm:text-[34px]">
+          <h2 className="mt-3 text-[24px] font-bold leading-tight tracking-tight text-[#17232C] sm:text-[34px]">
             {enquirySection.heading}
           </h2>
         </div>
 
-        <div className="mt-9 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-7 grid grid-cols-1 items-stretch gap-7 sm:mt-9 sm:gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Enquiry Form */}
           <div className="flex flex-col lg:col-span-7">
             <ContactEnquiryForm />
@@ -105,7 +105,7 @@ export function ContactEnquirySection() {
                   <dd className="mt-1">
                     <a
                       href={CENTRAL_TOWING_INFO.emailHref}
-                      className="font-semibold text-[#17232C] transition-colors hover:text-[#F26724]"
+                      className="break-all font-semibold text-[#17232C] transition-colors hover:text-[#F26724] sm:break-normal"
                     >
                       {CENTRAL_TOWING_INFO.email}
                     </a>
@@ -226,7 +226,7 @@ export function ContactFaqsSection() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="pb-4 pr-8 text-[14px] leading-relaxed text-slate-600">
+                    <p className="pb-4 pr-2 text-[14px] leading-relaxed text-slate-600 sm:pr-8">
                       {faq.answer}
                     </p>
                   </div>
@@ -248,27 +248,27 @@ export function ContactFinalCtaSection() {
   return (
     <section
       ref={ctaRef}
-      className="overflow-hidden bg-[#F5F6F7] py-14 text-[#17232C] sm:py-16"
+      className="overflow-hidden bg-[#F5F6F7] py-12 text-[#17232C] sm:py-16"
     >
       <div
         className={`mx-auto max-w-6xl px-4 sm:px-6 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           ctaVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
         }`}
       >
-        <div className="flex flex-col items-start justify-between gap-6 rounded-md border border-slate-200 bg-white p-7 sm:p-10 lg:flex-row lg:items-center">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-md border border-slate-200 bg-white p-6 sm:p-10 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <h2 className="text-[24px] font-bold leading-tight tracking-tight text-[#17232C] sm:text-[30px]">
+            <h2 className="text-[22px] font-bold leading-tight tracking-tight text-[#17232C] sm:text-[30px]">
               {finalCta.headline}
             </h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
+            <p className="mt-2 text-[14.5px] leading-relaxed text-slate-600 sm:text-[15px]">
               {finalCta.description}
             </p>
           </div>
 
-          <div className="shrink-0">
+          <div className="w-full shrink-0 sm:w-auto">
             <a
               href={CENTRAL_TOWING_INFO.phoneHref}
-              className="inline-flex items-center gap-2 rounded-md bg-[#F26724] px-6 py-3.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#da5719]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#F26724] px-6 py-3.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#da5719] sm:w-auto"
             >
               <PhoneCall className="h-4 w-4" aria-hidden="true" />
               <span>{finalCta.ctaLabel}</span>

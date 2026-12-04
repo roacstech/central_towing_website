@@ -32,29 +32,29 @@ export function SiteNavbarHero() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 mx-auto max-w-4xl px-4 py-16 text-center drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:px-6">
-          <h1 className="font-heading text-[30px] sm:text-[44px] md:text-[52px] leading-[1.15] tracking-tight text-white">
+        <div className="relative z-10 mx-auto max-w-4xl px-4 py-12 text-center drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:px-6 sm:py-16">
+          <h1 className="font-heading text-[28px] leading-[1.15] tracking-tight text-white sm:text-[44px] md:text-[52px]">
             <span className="block font-light">{HERO_COPY.titleTop}</span>
             <span className="mt-1 block font-extrabold text-[#F95E17]">
               {HERO_COPY.titleAccent}
             </span>
           </h1>
 
-          <p className="mx-auto mt-4 max-w-2xl text-[14px] sm:text-[15px] font-medium leading-relaxed text-white">
+          <p className="mx-auto mt-4 max-w-2xl text-[14px] leading-relaxed font-medium text-white sm:text-[15px]">
             {HERO_COPY.subtitle}
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="mx-auto mt-7 flex max-w-sm flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
             <a
               href={CENTRAL_TOWING_INFO.phoneHref}
-              className="inline-flex items-center gap-2 bg-[#F95E17] px-6 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.1em] text-white shadow-lg transition-colors hover:bg-[#DF4C09]"
+              className="inline-flex w-full items-center justify-center gap-2 bg-[#F95E17] px-6 py-3.5 text-[12.5px] font-extrabold uppercase tracking-[0.1em] text-white shadow-lg transition-colors hover:bg-[#DF4C09] sm:w-auto sm:py-3"
             >
-              <PhoneCall className="h-4 w-4" />
+              <PhoneCall className="h-4 w-4 shrink-0" />
               Call {CENTRAL_TOWING_INFO.phoneDisplay}
             </a>
             <a
               href="#quote"
-              className="inline-flex items-center gap-2 bg-[#1D5FD6] px-6 py-3 text-[12.5px] font-bold uppercase tracking-[0.1em] text-white shadow-lg transition-colors hover:bg-[#1749A8]"
+              className="inline-flex w-full items-center justify-center gap-2 bg-[#1D5FD6] px-6 py-3.5 text-[12.5px] font-bold uppercase tracking-[0.1em] text-white shadow-lg transition-colors hover:bg-[#1749A8] sm:w-auto sm:py-3"
             >
               Request Upfront Quote
             </a>
@@ -63,7 +63,7 @@ export function SiteNavbarHero() {
           <a
             href="#offer"
             aria-label="Scroll to About Central Towing"
-            className="mx-auto mt-10 flex h-10 w-10 animate-bounce items-center justify-center rounded-full border border-white/40 bg-[#141C20]/30 text-white transition-colors hover:border-[#F95E17] hover:text-[#F95E17]"
+            className="mx-auto mt-8 flex h-10 w-10 animate-bounce items-center justify-center rounded-full border border-white/40 bg-[#141C20]/30 text-white transition-colors hover:border-[#F95E17] hover:text-[#F95E17] sm:mt-10"
           >
             <ChevronDown className="h-4.5 w-4.5 translate-y-[0.5px]" />
           </a>

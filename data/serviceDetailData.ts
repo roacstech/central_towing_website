@@ -3,6 +3,8 @@ import { FaqItem } from "@/data/centralTowingContent";
 export interface ServiceHelpCase {
   title: string;
   description: string;
+  badge?: string;
+  footerTag: string;
 }
 
 export interface ServiceProcessStep {
@@ -13,6 +15,7 @@ export interface ServiceProcessStep {
 
 export interface ServiceEquipmentSpec {
   label: string;
+  heading: string;
   detail: string;
 }
 
@@ -49,7 +52,7 @@ const SHARED_PROCESS_STEPS = (specificNote: string): ServiceProcessStep[] => [
     step: "01",
     title: "Call 24/7 Dispatch",
     description:
-      "Call (320) 309-3361 with your exact location or landmark, vehicle type, and situation so our dispatcher has clear context right away.",
+      "Call with your exact location or landmark, vehicle type, and situation so our dispatcher has clear context right away.",
   },
   {
     step: "02",
@@ -98,55 +101,71 @@ export const SERVICE_DETAILS_LIST: ServiceDetailSpec[] = [
       "From local shop transfers to unexpected late-night stalls across I-94, Highway 15, and County Road 75.",
     helpItems: [
       {
+        badge: "PRIMARY CAPACITY",
         title: "Sedans, Coupes & Compacts",
         description:
           "Prompt mechanical breakdown towing to local dealerships, independent garages, or home driveways without curb or bumper scuffs.",
+        footerTag: "Flatbed & Wheel-Lift Ready",
+      },
+      {
+        badge: "SPECIALIZED RECOVERY",
+        title: "AWD & 4WD Drivetrains",
+        description:
+          "Full-deck flatbed loading prevents transmission and transfer-case damage on all-wheel-drive cars, utility vehicles, and pickups.",
+        footerTag: "Zero-Drivetrain Strain",
       },
       {
         title: "SUVs, Crossovers & Minivans",
         description:
           "Matched rollback load angles and clean wheel-strap securement built for modern family crossovers and utility vehicles.",
-      },
-      {
-        title: "AWD & 4WD Drivetrains",
-        description:
-          "Full-deck flatbed loading prevents transmission and transfer-case damage on all-wheel-drive cars and pickups.",
+        footerTag: "Rollback Loading",
       },
       {
         title: "Low-Clearance Vehicles",
         description:
           "Gradual ramp extensions and wooden approach cribbing help load sports sedans and low front splitters safely.",
+        footerTag: "Specialist Equipment",
       },
       {
         title: "Scheduled Repair Shop Transfers",
         description:
           "Non-emergency daytime transport between homes, body shops, alignment centers, and St. Cloud service bays.",
+        footerTag: "Planned Booking",
       },
       {
         title: "Non-Starting Garage & Lot Pulls",
         description:
           "Compact maneuvering and clean extraction from tight apartment parking lots, residential driveways, or business complexes.",
+        footerTag: "Tight-Space Extraction",
       },
     ],
     equipmentHeading: "Light-Duty Carriers & Dispatch Workflow",
     equipmentLead:
-      "Matched truck geometry and soft nylon wheel tie-downs protect alignment, suspension, and undercarriage covers.",
+      "Matched truck geometry and soft nylon wheel tie-downs protect alignment, suspension, and undercarriage covers across Central Minnesota.",
     equipmentSpecs: [
       {
         label: "Carrier Setup",
-        detail: "Low-angle hydraulic rollback flatbeds & clean wheel-lift rigs",
+        heading: "Low-Angle Hydraulic Rollbacks",
+        detail:
+          "Low-angle hydraulic rollback flatbeds & clean wheel-lift rigs designed for passenger commuter vehicles.",
       },
       {
         label: "Securement Method",
-        detail: "Four-point over-the-tire strap systems that avoid suspension hooks",
+        heading: "Four-Point Over-The-Tire Straps",
+        detail:
+          "Over-the-tire strap systems that prevent frame damage and avoid suspension hooks entirely.",
       },
       {
         label: "Clearance Care",
-        detail: "Extension ramps & cribbing boards for low-profile front fascias",
+        heading: "Extension Ramps & Cribbing",
+        detail:
+          "Wooden approach cribbing and custom ramp extensions for low-profile front splitters and fascias.",
       },
       {
         label: "Service Coverage",
-        detail: "St. Cloud, Sartell, Sauk Rapids, Waite Park & St. Joseph 24/7",
+        heading: "St. Cloud & Surrounding Areas",
+        detail:
+          "Rapid dispatch to St. Cloud, Sartell, Sauk Rapids, Waite Park & St. Joseph, available 24/7.",
       },
     ],
     processSteps: SHARED_PROCESS_STEPS(
@@ -209,34 +228,42 @@ export const SERVICE_DETAILS_LIST: ServiceDetailSpec[] = [
       "Reliable underlift and heavy-boom towing across Greater St. Cloud commercial corridors, industrial parks, and regional highways.",
     helpItems: [
       {
+        badge: "CLASS 4–6 FLEET",
         title: "Box Trucks & Straight Trucks",
         description:
           "Safe axle-fork and frame lifting for Class 4–6 route box trucks between distribution docks and commercial repair bays.",
+        footerTag: "Axle & Frame Lifting",
       },
       {
+        badge: "COMMERCIAL VANS",
         title: "High-Roof Delivery & Sprinter Vans",
         description:
           "Matched wheel-lift clearances and weight ratings designed for heavily outfitted parcel, plumbing, HVAC, and electrical vans.",
+        footerTag: "Matched Weight Rating",
       },
       {
         title: "Heavy-Duty Loaded Pickups",
         description:
           "Class 4–5 dually chassis cabs, dump inserts, and utility-bed service trucks carrying tools or materials.",
+        footerTag: "Chassis & Utility Ready",
       },
       {
         title: "Mid-Size RVs & Motorhomes",
         description:
           "Careful overhang protection and rear-driveline preparation before transporting Class C campers and mid-size coaches.",
+        footerTag: "Overhang Protection",
       },
       {
         title: "Small Buses & Shuttles",
         description:
           "Dependable movement for regional passenger shuttles, church vans, and commercial facility transport units.",
+        footerTag: "Passenger Shuttle Care",
       },
       {
         title: "Commercial Yard-to-Shop Moves",
         description:
           "Scheduled shop transfers helping Central Minnesota businesses minimize route downtime.",
+        footerTag: "Minimized Downtime",
       },
     ],
     equipmentHeading: "Class 4–6 Weight Handling & Dispatch Protocol",
@@ -245,18 +272,22 @@ export const SERVICE_DETAILS_LIST: ServiceDetailSpec[] = [
     equipmentSpecs: [
       {
         label: "GVWR Range",
+        heading: "Class 4–6 (10,000–26,000 lbs)",
         detail: "Rated for Class 4 through Class 6 vehicles (10,000–26,000 lbs GVWR)",
       },
       {
         label: "Lifting Interface",
+        heading: "Commercial Underlifts & Forks",
         detail: "Heavy commercial wheel-lifts, frame forks & air-brake supply lines",
       },
       {
         label: "Driveline Protection",
+        heading: "Axle & Driveshaft Prep",
         detail: "Careful axle inspection & driveshaft preparation prior to rear-wheel tow",
       },
       {
         label: "Highway Corridors",
+        heading: "Regional Corridor Coverage",
         detail: "I-94, Highway 10, Highway 15 & Highway 23 across Central Minnesota",
       },
     ],
@@ -320,34 +351,42 @@ export const SERVICE_DETAILS_LIST: ServiceDetailSpec[] = [
       "Measured pulling force and roadside warning visibility protecting drivers, passing traffic, and your vehicle.",
     helpItems: [
       {
+        badge: "WINTER RECOVERY",
         title: "Winter Snowbank & Ice Slide-Offs",
         description:
           "Controlled extraction from packed plow berms and slippery highway shoulders along I-94, Highway 10, and local county roads.",
+        footerTag: "Controlled Pulls",
       },
       {
+        badge: "COLLISION CLEARANCE",
         title: "Post-Collision Scene Towing",
         description:
           "Careful loading of collision-damaged passenger vehicles and safe transport to insurance-approved or customer-selected body shops.",
+        footerTag: "Body Shop Delivery",
       },
       {
         title: "Mud & Soft-Shoulder Winching",
         description:
           "Measured winch-cable pulls when soft springtime gravel or rural ditches trap tires off firm pavement.",
+        footerTag: "Measured Winch Force",
       },
       {
         title: "Locked-Wheel & Disabled Axles",
         description:
           "Recovery skates and low-angle winching help load vehicles with damaged wheels, bent tie-rods, or locked brakes.",
+        footerTag: "Skate-Assisted Load",
       },
       {
         title: "Ditch & Embankment Extractions",
         description:
           "Snatch-block rigging allows controlled directional pulls onto flatbed ramps with minimal frame strain.",
+        footerTag: "Snatch-Block Rigging",
       },
       {
         title: "Parking Garage & Barrier Incidents",
         description:
           "Careful low-speed repositioning away from curbs, bollards, or tight snow piles.",
+        footerTag: "Zero Secondary Scrape",
       },
     ],
     equipmentHeading: "Winching Gear & Controlled Recovery Steps",
@@ -356,18 +395,22 @@ export const SERVICE_DETAILS_LIST: ServiceDetailSpec[] = [
     equipmentSpecs: [
       {
         label: "Winching Systems",
+        heading: "Calibrated Hydraulic Winches",
         detail: "Hydraulic flatbed winches paired with snatch blocks & bridle straps",
       },
       {
         label: "Disabled Wheel Care",
+        heading: "Go-Jacks & Recovery Skates",
         detail: "Go-jacks and low-friction skates for flat, locked, or damaged tires",
       },
       {
         label: "Scene Safety",
+        heading: "Amber Strobes & Road Staging",
         detail: "High-visibility amber lighting, roadside cones & safe traffic staging",
       },
       {
         label: "Insurance Alignment",
+        heading: "Itemized Scene Receipts",
         detail: "Itemized receipts and coordination compatible with major auto insurers",
       },
     ],
@@ -431,34 +474,42 @@ export const SERVICE_DETAILS_LIST: ServiceDetailSpec[] = [
       "Fast roadside troubleshooting aimed cleanly at saving you time and getting your vehicle moving safely.",
     helpItems: [
       {
+        badge: "COLD-WEATHER POWER",
         title: "Sub-Zero Dead Battery Boosts",
         description:
           "High-cranking commercial jump packs designed to wake stubborn car, SUV, and pickup batteries during harsh winters.",
+        footerTag: "High-Amperage Packs",
       },
       {
+        badge: "ELECTRONICS SAFE",
         title: "Left-On Lights or Weak Alternators",
         description:
           "Clean polarity-protected jump-starts at office parking lots, grocery centers, campuses, and residential garages.",
+        footerTag: "Polarity Protected",
       },
       {
         title: "On-Site Spare Tire Installation",
         description:
           "Floor-jack elevation, clean lug torque, and mounting of your spare or donut wheel safely away from curb traffic.",
+        footerTag: "Calibrated Torque",
       },
       {
         title: "Slow Leaks & Curb Pinches",
         description:
           "Safe swap onto your vehicle's trunk or under-body spare so you can drive directly to a local tire shop.",
+        footerTag: "On-Site Spare Swap",
       },
       {
         title: "Light Commercial Van Power",
         description:
           "Heavy-gauge 12V jumper service suited for full-size pickup engines and commercial work vans.",
+        footerTag: "12V Heavy-Gauge",
       },
       {
         title: "Missing Spare Backup Towing",
         description:
           "If your vehicle has two flats or no usable spare, our dispatch team can arrange safe transport straight to a tire center.",
+        footerTag: "Direct Tow Ready",
       },
     ],
     equipmentHeading: "Roadside Gear & Safe Service Process",
@@ -467,18 +518,22 @@ export const SERVICE_DETAILS_LIST: ServiceDetailSpec[] = [
     equipmentSpecs: [
       {
         label: "Jump Equipment",
+        heading: "High-Amperage Commercial Packs",
         detail: "Heavy-duty high-amperage jump boxes & reverse-polarity protection",
       },
       {
         label: "Tire Tools",
+        heading: "Service Jacks & Calibrated Torque",
         detail: "Stable hydraulic service jacks, wheel chocks & calibrated lug sockets",
       },
       {
         label: "Safety Lighting",
+        heading: "Shoulder Warning Visibility",
         detail: "Full amber warning bars & traffic cones on high-speed shoulder stops",
       },
       {
         label: "Escalation Option",
+        heading: "Direct Tow Backup Ready",
         detail: "Seamless shift to flatbed towing if alternator or spare isn't viable",
       },
     ],
@@ -542,34 +597,42 @@ export const SERVICE_DETAILS_LIST: ServiceDetailSpec[] = [
       "Respectful roadside assistance that respects your vehicle's paint finish, window tint, and door seals.",
     helpItems: [
       {
+        badge: "DAMAGE-FREE ENTRY",
         title: "Keys Locked Inside Cars & SUVs",
         description:
           "Careful door access for modern passenger sedans, crossovers, and minivans without scratching window frames.",
+        footerTag: "Non-Marring Wedges",
       },
       {
+        badge: "FLEET ACCESS",
         title: "Work Trucks & Commercial Vans",
         description:
           "Prompt unlocking when cab doors auto-lock on pickups, fleet cargo vans, or job-site utility trucks.",
+        footerTag: "Pickup & Van Cabs",
       },
       {
         title: "Empty Tank Gasoline Delivery",
         description:
           "Direct delivery of clean fuel enough to get your car safely off the highway to the nearest open service station.",
+        footerTag: "Direct Roadside Fill",
       },
       {
         title: "Highway Diesel Fuel Delivery",
         description:
           "Emergency diesel delivery to help heavy-duty pickups and commercial trucks avoid long walks along highway shoulders.",
+        footerTag: "Highway Assistance",
       },
       {
         title: "Cold-Weather Auto-Lock Glitches",
         description:
           "Quick roadside response during cold snaps when central locking triggers unexpectedly while engines warm up.",
+        footerTag: "Quick Local Dispatch",
       },
       {
         title: "Shopping Centers & Workplace Lots",
         description:
           "Quick local dispatch anywhere across Waite Park retail corridors, downtown St. Cloud, Sartell, and St. Joseph.",
+        footerTag: "All St. Cloud Lots",
       },
     ],
     equipmentHeading: "Safe Entry & Fuel Handling Standards",
@@ -578,18 +641,22 @@ export const SERVICE_DETAILS_LIST: ServiceDetailSpec[] = [
     equipmentSpecs: [
       {
         label: "Unlock Kits",
+        heading: "Non-Marring Entry Tools",
         detail: "Non-marring polymer wedges, soft air cushions & coated reach tools",
       },
       {
         label: "Fuel Containers",
+        heading: "Sealed Gasoline & Diesel Cans",
         detail: "Dedicated sealed gasoline & diesel cans for clean emergency fill",
       },
       {
         label: "Verification",
+        heading: "On-Site Ownership Check",
         detail: "Basic ownership/ID check prior to unlocking doors for your security",
       },
       {
         label: "24/7 Reach",
+        heading: "Overnight & Holiday Coverage",
         detail: "Overnight & holiday roadside help across Greater St. Cloud",
       },
     ],
@@ -653,34 +720,42 @@ export const SERVICE_DETAILS_LIST: ServiceDetailSpec[] = [
       "Careful two-wheel hauling from sudden highway flats to seasonal storage or dealership maintenance.",
     helpItems: [
       {
+        badge: "TOURING & CRUISER",
         title: "Heavy Touring Bikes & Cruisers",
         description:
           "Balanced upright wheel-chock stabilization and multi-point tension straps protecting wide saddlebags and chrome trim.",
+        footerTag: "Front Wheel Chocked",
       },
       {
+        badge: "FAIRING PROTECTION",
         title: "Sportbikes & Fairing-Equipped Bikes",
         description:
           "Clean strap clearance around delicate lower fairings, handlebars, and brake lines during low-angle deck loading.",
+        footerTag: "Fleece Soft-Straps",
       },
       {
         title: "Roadside Punctures & Stalls",
         description:
           "Immediate highway pickup along I-94, Highway 10, and scenic Mississippi River routes when a rear tire loses air.",
+        footerTag: "Low-Angle Flatbed",
       },
       {
         title: "Dealership & Service Transfers",
         description:
           "Scheduled transport cleanly between your St. Cloud garage and regional motorcycle repair specialists.",
+        footerTag: "Shop-to-Garage Care",
       },
       {
         title: "Non-Running & Project Motorcycles",
         description:
           "Gentle manual ramp loading and balance stabilization for non-running vintage bikes and custom builds.",
+        footerTag: "Upright Balance Load",
       },
       {
         title: "Fair-Weather or Shoulder-Season Moves",
         description:
           "Prompt dispatch year-round whenever sudden rain or early snow makes riding unsafe.",
+        footerTag: "Year-Round Dispatch",
       },
     ],
     equipmentHeading: "Motorcycle Cradle & Soft-Tie Security",
@@ -689,18 +764,22 @@ export const SERVICE_DETAILS_LIST: ServiceDetailSpec[] = [
     equipmentSpecs: [
       {
         label: "Tie-Down System",
+        heading: "Fleece Soft-Loop Tie-Downs",
         detail: "Fleece-lined loop soft-straps matched with tension ratchets",
       },
       {
         label: "Loading Angle",
+        heading: "Low-Grade Hydraulic Ramps",
         detail: "Low-grade hydraulic flatbed ramps minimizing bottom-out belly contact",
       },
       {
         label: "Upright Stability",
+        heading: "Front Wheel Chocking",
         detail: "Front wheel chocking & balanced suspension compression checking",
       },
       {
         label: "Local Knowledge",
+        heading: "24/7 Greater St. Cloud Routes",
         detail: "24/7 highway & town dispatch around Greater St. Cloud",
       },
     ],

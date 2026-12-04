@@ -5,7 +5,7 @@ import { CENTRAL_TOWING_INFO } from "@/data/centralTowingContent";
 
 export default function TermsOfServicePage() {
   return (
-    <main className="min-h-screen bg-[#F8FAFC] py-16 text-slate-700 sm:py-20">
+    <main className="min-h-screen overflow-x-hidden bg-[#F8FAFC] py-10 text-slate-700 sm:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <Link
           href="/"
@@ -15,8 +15,8 @@ export default function TermsOfServicePage() {
           Back to Home
         </Link>
 
-        <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-xs sm:p-10">
-          <h1 className="font-heading text-3xl font-extrabold text-[#1C272B]">
+        <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:mt-6 sm:p-10">
+          <h1 className="font-heading text-2xl font-extrabold text-[#1C272B] sm:text-3xl">
             Terms of Service
           </h1>
           <p className="mt-2 text-[13px] text-slate-500">

@@ -13,7 +13,7 @@ export function AboutHeroSection() {
   const { hero } = ABOUT_PAGE_CONTENT;
 
   return (
-    <section className="relative flex min-h-[260px] items-center overflow-hidden bg-[#17232C] pt-28 pb-14 text-[#F5F6F7] sm:min-h-[300px] sm:pt-32 sm:pb-16">
+    <section className="relative flex min-h-[220px] items-center overflow-hidden bg-[#17232C] pt-24 pb-10 text-[#F5F6F7] sm:min-h-[300px] sm:pt-32 sm:pb-16">
       {/* Full-bleed authentic highway towing background */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -27,7 +27,7 @@ export function AboutHeroSection() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <h1 className="text-[36px] font-bold leading-[1.1] tracking-tight text-[#F5F6F7] sm:text-[48px] lg:text-[54px]">
+        <h1 className="text-[32px] font-bold leading-[1.1] tracking-tight text-[#F5F6F7] sm:text-[48px] lg:text-[54px]">
           {hero.headline}
         </h1>
       </div>
@@ -44,7 +44,7 @@ export function OurStorySection() {
     <section
       id="our-story"
       ref={storyRef}
-      className="overflow-hidden bg-[#F5F6F7] py-18 text-[#17232C] sm:py-24"
+      className="overflow-hidden bg-[#F5F6F7] py-14 text-[#17232C] sm:py-24"
     >
       <div
         className={`mx-auto max-w-6xl px-4 sm:px-6 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -58,13 +58,13 @@ export function OurStorySection() {
             <span className="h-[2px] w-7 bg-[#2767C9]" />
             <span>{story.eyebrow}</span>
           </div>
-          <h2 className="mt-3 text-[28px] font-bold leading-tight tracking-tight text-[#17232C] sm:text-[36px]">
+          <h2 className="mt-3 text-[24px] font-bold leading-tight tracking-tight text-[#17232C] sm:text-[36px]">
             {story.heading}
           </h2>
         </div>
 
         {/* Editorial Two-Column Layout */}
-        <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-8 grid grid-cols-1 items-start gap-8 sm:mt-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Authentic Fleet Photo & Dispatch Yard Strip */}
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
@@ -164,26 +164,26 @@ export function CompanyStatsBand() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 divide-y divide-white/10 sm:grid-cols-2 sm:divide-y-0 md:grid-cols-4 md:divide-x">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-6 pt-4 md:grid-cols-4 md:gap-0 md:divide-x md:divide-white/10 md:pt-0">
           {stats.map((item, idx) => (
             <div
               key={item.id}
               style={{
                 transitionDelay: statsVisible ? `${idx * 80}ms` : "0ms",
               }}
-              className={`py-8 md:px-6 md:first:pl-0 md:last:pr-0 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`py-2 md:py-8 md:px-6 md:first:pl-0 md:last:pr-0 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 statsVisible
                   ? "translate-y-0 opacity-100"
                   : "translate-y-7 opacity-0"
               }`}
             >
-              <div className="text-[38px] font-bold leading-none tabular-nums tracking-tight text-[#F26724] sm:text-[42px]">
+              <div className="text-[30px] font-bold leading-none tabular-nums tracking-tight text-[#F26724] sm:text-[38px] md:text-[42px]">
                 {item.value}
               </div>
-              <div className="mt-3 text-[15px] font-semibold text-[#F5F6F7]">
+              <div className="mt-2.5 text-[14px] font-semibold text-[#F5F6F7] sm:mt-3 sm:text-[15px]">
                 {item.label}
               </div>
-              <div className="mt-1 text-[13px] text-slate-400">
+              <div className="mt-1 text-[12px] text-slate-400 sm:text-[13px]">
                 {item.detail}
               </div>
             </div>
@@ -202,11 +202,11 @@ export function AboutWhyChooseSection() {
   return (
     <section
       ref={whyRef}
-      className="overflow-hidden bg-[#F5F6F7] py-18 text-[#17232C] sm:py-24"
+      className="overflow-hidden bg-[#F5F6F7] py-14 text-[#17232C] sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div
-          className={`flex flex-col justify-between gap-6 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:flex-row lg:items-end ${
+          className={`flex flex-col justify-between gap-5 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:gap-6 lg:flex-row lg:items-end ${
             whyVisible ? "translate-y-0 opacity-100" : "translate-y-7 opacity-0"
           }`}
         >
@@ -215,7 +215,7 @@ export function AboutWhyChooseSection() {
               <span className="h-[2px] w-7 bg-[#2767C9]" />
               <span>{whyChoose.eyebrow}</span>
             </div>
-            <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#17232C] sm:text-[36px]">
+            <h2 className="mt-3 text-[24px] font-bold tracking-tight text-[#17232C] sm:text-[36px]">
               {whyChoose.heading}
             </h2>
           </div>
@@ -288,11 +288,11 @@ export function EquipmentGallerySection() {
     <section
       id="equipment-capabilities"
       ref={eqRef}
-      className="overflow-hidden bg-[#17232C] py-18 text-[#F5F6F7] sm:py-24"
+      className="overflow-hidden bg-[#17232C] py-14 text-[#F5F6F7] sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div
-          className={`flex flex-col justify-between gap-6 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:flex-row lg:items-end ${
+          className={`flex flex-col justify-between gap-5 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:gap-6 lg:flex-row lg:items-end ${
             eqVisible ? "translate-y-0 opacity-100" : "translate-y-7 opacity-0"
           }`}
         >
@@ -301,7 +301,7 @@ export function EquipmentGallerySection() {
               <span className="h-[2px] w-7 bg-[#F26724]" />
               <span>{equipment.eyebrow}</span>
             </div>
-            <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#F5F6F7] sm:text-[36px]">
+            <h2 className="mt-3 text-[24px] font-bold tracking-tight text-[#F5F6F7] sm:text-[36px]">
               {equipment.heading}
             </h2>
           </div>
@@ -359,7 +359,7 @@ export function OurCommitmentSection() {
   return (
     <section
       ref={commRef}
-      className="relative flex min-h-[450px] items-center overflow-hidden bg-[#17232C] py-20 text-[#F5F6F7] sm:min-h-[510px] sm:py-24"
+      className="relative flex min-h-[380px] items-center overflow-hidden bg-[#17232C] py-14 text-[#F5F6F7] sm:min-h-[510px] sm:py-24"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -382,7 +382,7 @@ export function OurCommitmentSection() {
             <span className="h-[2px] w-7 bg-[#F26724]" />
             <span>{commitment.eyebrow}</span>
           </div>
-          <h2 className="mt-4 text-[30px] font-bold leading-[1.16] tracking-tight text-white sm:text-[42px]">
+          <h2 className="mt-4 text-[26px] font-bold leading-[1.16] tracking-tight text-white sm:text-[42px]">
             Clear expectations before dispatch.
             <br className="hidden sm:block" /> Respectful care for every vehicle.
           </h2>
@@ -426,22 +426,22 @@ export function AboutFinalCtaSection() {
   return (
     <section
       ref={ctaRef}
-      className="overflow-hidden bg-[#F5F6F7] py-16 text-[#17232C] sm:py-20"
+      className="overflow-hidden bg-[#F5F6F7] py-14 text-[#17232C] sm:py-20"
     >
       <div
         className={`mx-auto max-w-6xl px-4 sm:px-6 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           ctaVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
         }`}
       >
-        <div className="flex flex-col items-start justify-between gap-8 rounded-lg border border-slate-200 bg-white p-8 sm:p-12 lg:flex-row lg:items-center">
+        <div className="flex flex-col items-start justify-between gap-7 rounded-lg border border-slate-200 bg-white p-6 sm:p-12 lg:flex-row lg:items-center lg:gap-8">
           <div className="max-w-2xl">
             <div className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#2767C9]">
               {finalCta.eyebrow}
             </div>
-            <h2 className="mt-2.5 text-[26px] font-bold leading-tight tracking-tight text-[#17232C] sm:text-[32px]">
+            <h2 className="mt-2.5 text-[24px] font-bold leading-tight tracking-tight text-[#17232C] sm:text-[32px]">
               {finalCta.headline}
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
+            <p className="mt-3 text-[14.5px] leading-relaxed text-slate-600 sm:text-[15px]">
               {finalCta.subtext}
             </p>
             <div className="mt-3 text-[13px] font-medium text-slate-500">
@@ -449,10 +449,10 @@ export function AboutFinalCtaSection() {
             </div>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-3.5">
+          <div className="flex w-full shrink-0 flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
             <a
               href={CENTRAL_TOWING_INFO.phoneHref}
-              className="inline-flex items-center gap-2 rounded-md bg-[#F26724] px-6 py-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#da5719]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#F26724] px-6 py-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#da5719] sm:w-auto"
             >
               <PhoneCall className="h-4 w-4" />
               <span>{finalCta.primaryCta}</span>
@@ -460,7 +460,7 @@ export function AboutFinalCtaSection() {
 
             <Link
               href="/#quote"
-              className="inline-flex items-center gap-2 rounded-md bg-[#2767C9] px-6 py-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#1f55a8]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#2767C9] px-6 py-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#1f55a8] sm:w-auto"
             >
               <span>{finalCta.secondaryCta}</span>
               <ArrowRight className="h-4 w-4" />

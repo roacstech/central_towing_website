@@ -46,7 +46,7 @@ export function WhyCentralTowingSection() {
           </div>
         </div>
 
-        {/* Right Column: 3 Slanted Parallel Image Panels with Hover Animations */}
+        {/* Right Column: Clean Unskewed Mobile/Tablet Cards (< md) -> 3 Slanted Parallel Panels on >= md */}
         <div
           style={{
             transitionDelay: isVisible ? "120ms" : "0ms",
@@ -55,7 +55,7 @@ export function WhyCentralTowingSection() {
             isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
           }`}
         >
-          <div className="group/gallery flex items-center justify-center gap-2.5 px-4 sm:gap-3.5 sm:px-8">
+          <div className="group/gallery grid grid-cols-1 gap-3.5 md:flex md:items-center md:justify-center md:gap-3 md:px-4">
             {WHY_CENTRAL_TOWING.pillars.map((pillar, idx) => {
               const isCenter = idx === 1;
               return (
@@ -65,7 +65,7 @@ export function WhyCentralTowingSection() {
                     transitionDelay: isVisible ? `${idx * 90}ms` : "0ms",
                   }}
                   className={`group/panel relative shrink-0 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:z-30 ${
-                    isCenter ? "z-10 w-[36%]" : "w-[30%]"
+                    isCenter ? "z-10 w-full md:w-[36%]" : "w-full md:w-[32%]"
                   } ${
                     isVisible
                       ? "translate-y-0 opacity-100"
@@ -73,14 +73,14 @@ export function WhyCentralTowingSection() {
                   }`}
                 >
                   <article
-                    className={`relative w-full -skew-x-[10deg] overflow-hidden bg-slate-900 shadow-[0_16px_34px_rgba(15,23,42,0.16)] transform-gpu transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/gallery:opacity-80 group-hover/panel:-translate-y-3 group-hover/panel:scale-[1.03] group-hover/panel:!opacity-100 group-hover/panel:shadow-[0_26px_46px_rgba(15,23,42,0.28)] ${
+                    className={`relative w-full overflow-hidden rounded-xl bg-slate-900 shadow-[0_14px_28px_rgba(15,23,42,0.16)] transform-gpu transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:rounded-none md:-skew-x-[10deg] md:shadow-[0_16px_34px_rgba(15,23,42,0.16)] group-hover/gallery:md:opacity-80 group-hover/panel:md:-translate-y-3 group-hover/panel:md:scale-[1.03] group-hover/panel:md:!opacity-100 group-hover/panel:md:shadow-[0_26px_46px_rgba(15,23,42,0.28)] ${
                       isCenter
-                        ? "h-[270px] sm:h-[365px]"
-                        : "h-[230px] sm:h-[305px]"
+                        ? "h-[190px] md:h-[365px]"
+                        : "h-[190px] md:h-[305px]"
                     }`}
                   >
                     {/* Un-skewed Image Container so Vehicles Keep Natural Geometry */}
-                    <div className="absolute inset-y-0 -inset-x-[22%] skew-x-[10deg] overflow-hidden">
+                    <div className="absolute inset-0 overflow-hidden md:inset-y-0 md:-inset-x-[22%] md:skew-x-[10deg]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={pillar.image}
@@ -95,15 +95,15 @@ export function WhyCentralTowingSection() {
                       className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover/panel:translate-x-full"
                     />
 
-                    {/* Bottom Contrast Overlay + Hover Expandable Copy */}
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/55 to-transparent px-3.5 pt-12 pb-3.5 text-white transition-colors duration-300 group-hover/panel:from-[#0F172A]/95 sm:px-5 sm:pb-4">
-                      <div className="skew-x-[10deg]">
-                        <div className="mb-1.5 h-[2.5px] w-6 bg-[#F95E17] transition-all duration-300 group-hover/panel:w-10" />
-                        <h3 className="font-heading text-[12px] font-extrabold leading-tight tracking-wide text-white sm:text-[14px]">
+                    {/* Bottom Contrast Overlay + Mobile Always-Visible / Desktop Hover Expandable Copy */}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F172A]/95 via-[#0F172A]/75 to-transparent px-4 pt-12 pb-4 text-white transition-colors duration-300 group-hover/panel:from-[#0F172A]/95 md:via-[#0F172A]/60 md:pl-4 md:pr-6 md:pb-4">
+                      <div className="md:origin-bottom-left md:skew-x-[10deg]">
+                        <div className="mb-1.5 h-[2.5px] w-7 bg-[#F95E17] transition-all duration-300 group-hover/panel:w-10 md:w-6" />
+                        <h3 className="font-heading break-words text-[15px] font-extrabold leading-tight tracking-normal text-white md:text-[13px] lg:text-[13.5px]">
                           {pillar.title}
                         </h3>
-                        <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-out group-hover/panel:mt-1.5 group-hover/panel:grid-rows-[1fr] group-hover/panel:opacity-100">
-                          <p className="overflow-hidden text-[11px] leading-snug text-slate-200 sm:text-[11.5px]">
+                        <div className="mt-1 grid grid-rows-[1fr] opacity-100 transition-all duration-300 ease-out md:mt-0 md:grid-rows-[0fr] md:opacity-0 md:group-hover/panel:mt-1.5 md:group-hover/panel:grid-rows-[1fr] md:group-hover/panel:opacity-100">
+                          <p className="overflow-hidden text-[12.5px] leading-snug text-slate-200 md:text-[11px] lg:text-[11.5px]">
                             {pillar.description}
                           </p>
                         </div>

@@ -70,7 +70,7 @@ export function RecentRecoveriesGallery() {
       <section
         id="recoveries"
         ref={sectionRef}
-        className="scroll-mt-20 bg-white py-16 sm:py-20"
+        className="scroll-mt-20 overflow-hidden bg-white py-14 sm:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div
@@ -151,8 +151,8 @@ export function RecentRecoveriesGallery() {
                     <Maximize2 className="h-3.5 w-3.5" />
                   </span>
 
-                  {/* Clean hover caption overlay */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#141C20]/90 via-[#141C20]/45 to-transparent px-3.5 pb-3 pt-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:px-4 sm:pb-3.5">
+                  {/* Clean caption overlay (always visible on mobile, reveal on hover for >= sm) */}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#141C20]/90 via-[#141C20]/50 to-transparent px-3 pb-2.5 pt-10 opacity-100 transition-opacity duration-300 sm:px-4 sm:pb-3.5 sm:opacity-0 sm:group-hover:opacity-100">
                     <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#F95E17]">
                       {item.category}
                     </div>
@@ -182,14 +182,14 @@ export function RecentRecoveriesGallery() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="animate-modal-pop relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#141C20] shadow-2xl"
+            className="animate-modal-pop relative flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#141C20] shadow-2xl"
           >
             <div className="relative flex flex-1 items-center justify-center bg-black/50 p-2 sm:p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={activePhoto.image}
                 alt={`${activePhoto.title} — ${activePhoto.location}`}
-                className="max-h-[72vh] w-auto rounded-lg object-contain"
+                className="max-h-[62dvh] w-auto rounded-lg object-contain sm:max-h-[72vh]"
               />
 
               <button

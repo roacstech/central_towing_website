@@ -18,7 +18,7 @@ function ReviewCard({
     <article
       onMouseEnter={() => onHoverChange(true)}
       onMouseLeave={() => onHoverChange(false)}
-      className="group/card relative flex h-[232px] w-[320px] shrink-0 cursor-pointer flex-col justify-between rounded-2xl bg-white p-6 text-left shadow-[0_12px_30px_rgba(0,0,0,0.28)] transform-gpu transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:h-[294px] hover:pt-7 hover:pb-8 hover:shadow-[0_24px_48px_rgba(0,0,0,0.44)] sm:w-[345px]"
+      className="group/card relative flex h-[224px] w-[280px] shrink-0 cursor-pointer flex-col justify-between rounded-2xl bg-white p-5 text-left shadow-[0_12px_30px_rgba(0,0,0,0.28)] transform-gpu transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:h-[294px] hover:pt-7 hover:pb-8 hover:shadow-[0_24px_48px_rgba(0,0,0,0.44)] sm:h-[232px] sm:w-[345px] sm:p-6"
     >
       <div>
         {/* Animated Header: Horizontal at rest -> Stacked Vertically on hover */}
@@ -148,7 +148,7 @@ export function BlogAndTestimonialsSection() {
         >
           <div
             ref={trackRef}
-            className="flex min-h-[304px] w-max items-start will-change-transform"
+            className="flex min-h-[280px] w-max items-start will-change-transform sm:min-h-[304px]"
           >
             {[0, 1].map((dupIdx) => (
               <div
