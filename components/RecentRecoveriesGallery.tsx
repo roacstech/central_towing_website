@@ -189,7 +189,7 @@ export function RecentRecoveriesGallery() {
               <img
                 src={activePhoto.image}
                 alt={`${activePhoto.title} — ${activePhoto.location}`}
-                className="max-h-[62dvh] w-auto rounded-lg object-contain sm:max-h-[72vh]"
+                className="max-h-[62dvh] w-full max-w-[540px] rounded-lg object-contain sm:max-h-[70vh]"
               />
 
               <button

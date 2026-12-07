@@ -25,9 +25,9 @@ export function AboutCentralTowingSection() {
           <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-lg">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/central-towing-truck.jpg"
-              alt="Central Towing Freightliner flatbed tow truck"
-              className="w-full h-auto max-h-[420px] object-cover"
+              src="/images/about-central-towing.jpg"
+              alt="Central Towing Service ribbon-cutting ceremony with St. Cloud team and community leaders"
+              className="aspect-[3/2] w-full object-cover object-center"
             />
           </div>
         </div>

@@ -65,14 +65,14 @@ export function OurStorySection() {
 
         {/* Editorial Two-Column Layout */}
         <div className="mt-8 grid grid-cols-1 items-start gap-8 sm:mt-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Authentic Fleet Photo & Dispatch Yard Strip */}
-          <div className="lg:col-span-5">
+          {/* Left Column: Owner Portrait, Dispatch Yard Strip & Facility Photo */}
+          <div className="space-y-5 lg:col-span-5">
             <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={story.image}
                 alt={story.imageAlt}
-                className="aspect-[4/3] w-full object-cover object-center"
+                className="aspect-[4/3] w-full object-cover object-[center_20%]"
               />
               <div className="grid grid-cols-1 divide-y divide-slate-200 border-t border-slate-200 bg-white sm:grid-cols-2 sm:divide-x sm:divide-y-0">
                 <div className="p-4">
@@ -93,6 +93,18 @@ export function OurStorySection() {
                 </div>
               </div>
             </div>
+
+            <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={story.yardImage}
+                alt={story.yardAlt}
+                className="aspect-[16/10] w-full object-cover object-center"
+              />
+              <div className="border-t border-slate-200 px-4 py-3 text-[12.5px] font-semibold text-[#17232C]">
+                {story.yardCaption}
+              </div>
+            </div>
           </div>
 
           {/* Right Column: Editorial Prose & Transparent Placeholder Note */}
@@ -108,10 +120,10 @@ export function OurStorySection() {
 
             <div className="rounded-lg border border-slate-200 bg-white p-5">
               <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#2767C9]">
-                Company Record Note
+                {story.founderLabel}
               </div>
-              <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-500">
-                {story.placeholderNote}
+              <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600">
+                {story.founderQuote}
               </p>
             </div>
           </div>
