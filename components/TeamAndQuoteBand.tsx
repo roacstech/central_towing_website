@@ -92,7 +92,7 @@ export function TeamAndQuoteBand() {
               theme="orange"
             />
 
-            <p className="mt-6 text-[13.5px] leading-relaxed text-white/95">
+            <p className="mt-6 text-[15.5px] leading-relaxed text-white/95">
               {CAREERS_COPY.description}
             </p>
 
@@ -137,10 +137,10 @@ export function TeamAndQuoteBand() {
             {quoteSubmitted ? (
               <div className="animate-modal-pop mt-7 rounded border border-[#1D5FD6]/50 bg-[#141C20] p-6 text-center space-y-3">
                 <CheckCircle2 className="mx-auto h-9 w-9 text-[#F95E17]" />
-                <h3 className="font-heading text-[16px] font-bold text-white">
+                <h3 className="font-heading text-[18px] font-bold text-white">
                   Quote Request Prepared for {fullName}
                 </h3>
-                <p className="text-[13px] text-slate-300 leading-relaxed">
+                <p className="text-[15px] text-slate-300 leading-relaxed">
                   Service:{" "}
                   <span className="text-white font-semibold">{serviceType}</span>
                   {" • "}Pickup:{" "}
@@ -264,7 +264,7 @@ export function TeamAndQuoteBand() {
           <div className="animate-modal-pop max-h-[90dvh] w-full max-w-md overflow-y-auto border border-slate-700 bg-[#1C272B] p-5 text-white shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
-                <h3 className="font-heading text-[16px] font-bold uppercase text-white">
+                <h3 className="font-heading text-[18px] font-bold uppercase text-white">
                   Apply — Tow Truck Operator
                 </h3>
                 <p className="text-[11.5px] text-[#93C5FD]">

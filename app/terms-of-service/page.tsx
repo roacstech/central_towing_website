@@ -19,11 +19,11 @@ export default function TermsOfServicePage() {
           <h1 className="font-heading text-2xl font-extrabold text-[#1C272B] sm:text-3xl">
             Terms of Service
           </h1>
-          <p className="mt-2 text-[13px] text-slate-500">
+          <p className="mt-2 text-[14.5px] text-slate-500">
             {CENTRAL_TOWING_INFO.businessName} &bull; {CENTRAL_TOWING_INFO.address}
           </p>
 
-          <div className="mt-6 space-y-5 text-[14.5px] leading-relaxed">
+          <div className="mt-6 space-y-5 text-[16.5px] leading-relaxed">
             <section>
               <h2 className="font-heading text-[16px] font-bold text-[#1C272B]">
                 Service Quotes &amp; Dispatch ETAs

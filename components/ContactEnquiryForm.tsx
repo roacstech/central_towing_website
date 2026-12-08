@@ -289,10 +289,10 @@ export function ContactEnquiryForm({
               aria-hidden="true"
             />
             <div>
-              <h3 className="text-[15.5px] font-bold text-[#17232C]">
+              <h3 className="text-[17.5px] font-bold text-[#17232C]">
                 {submitSuccessMessage}
               </h3>
-              <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
+              <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">
                 Our team at{" "}
                 <span className="font-semibold text-[#17232C]">
                   {CENTRAL_TOWING_INFO.email}
@@ -539,7 +539,7 @@ export function ContactEnquiryForm({
                 className="inline-flex cursor-pointer items-center gap-1.5 text-[12.5px] font-semibold text-[#2767C9] transition-colors hover:text-[#F26724] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <LocateFixed className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Use Current Location</span>
+                <span>Use Current Loction</span>
               </button>
             </div>
 
@@ -572,7 +572,7 @@ export function ContactEnquiryForm({
                 <p className="text-[13px] font-semibold text-[#17232C]">
                   Allow location access to detect your pickup address?
                 </p>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-slate-600">
+                <p className="mt-1 text-[14px] leading-relaxed text-slate-600">
                   We only request your device location once to fill in the Pickup
                   Location field above.
                 </p>
@@ -691,7 +691,7 @@ export function ContactEnquiryForm({
             )}
           </button>
 
-          <p className="text-[12.5px] text-slate-500">
+          <p className="text-[14px] text-slate-500">
             Fields marked <span className="font-semibold text-[#F26724]">*</span>{" "}
             are required.
           </p>

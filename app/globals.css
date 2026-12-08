@@ -10,8 +10,8 @@
 }
 
 @theme inline {
-  --font-heading: var(--font-montserrat), sans-serif;
-  --font-sans: var(--font-open-sans), sans-serif;
+  --font-heading: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-corporate: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
@@ -22,7 +22,8 @@ html {
 }
 
 body {
-  font-family: var(--font-open-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-weight: 400;
   background-color: #ffffff;
   color: #1c272b;
   overflow-x: clip;
@@ -33,16 +34,43 @@ h2,
 h3,
 h4,
 .font-heading {
-  font-family: var(--font-montserrat), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  font-weight: 700;
 }
 
-.font-inter-page,
+button,
+[type="button"],
+[type="submit"],
+.btn-inter {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+}
+
+nav a,
+nav button {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+}
+
+a[href],
+button:not(:disabled),
+[type="button"]:not(:disabled),
+[type="submit"]:not(:disabled),
+[role="button"] {
+  cursor: pointer;
+}
+
+.font-inter-page {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
 .font-inter-page h1,
 .font-inter-page h2,
 .font-inter-page h3,
 .font-inter-page h4,
 .font-inter-page .font-heading {
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  font-weight: 700;
 }
 
 .clip-trapezoid {

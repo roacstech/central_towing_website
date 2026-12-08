@@ -1,11 +1,18 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   ChevronLeft,
   ChevronRight,
   MapPin,
   Maximize2,
+  Pause,
   X,
 } from "lucide-react";
 import {
@@ -23,62 +30,123 @@ const FILTER_TABS: Array<"All" | RecoveryCategory> = [
   "Roadside",
 ];
 
+const SLIDE_MS = 6500;
+const pad = (n: number) => String(n).padStart(2, "0");
+
 export function RecentRecoveriesGallery() {
   const { ref: sectionRef, isVisible } = useScrollReveal<HTMLElement>(0.06);
-  const [activeCategory, setActiveCategory] = useState<"All" | RecoveryCategory>(
-    "All"
-  );
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [activeCategory, setActiveCategory] = useState<"All" | RecoveryCategory>("All");
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  // sliding tab indicator
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [pill, setPill] = useState({ left: 0, width: 0 });
+  // thumbnail rail
+  const railRef = useRef<HTMLDivElement>(null);
+  const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const visibleItems =
     activeCategory === "All"
       ? RECENT_RECOVERIES
       : RECENT_RECOVERIES.filter((item) => item.category === activeCategory);
 
-  const activePhoto =
-    lightboxIdx !== null ? visibleItems[lightboxIdx] ?? null : null;
+  const total = visibleItems.length;
+  const current = visibleItems[activeIdx] ?? visibleItems[0] ?? null;
 
-  const stepLightbox = useCallback(
+  const step = useCallback(
     (delta: -1 | 1) => {
-      setLightboxIdx((prev) => {
-        if (prev === null || visibleItems.length === 0) return prev;
-        return (prev + delta + visibleItems.length) % visibleItems.length;
-      });
+      setActiveIdx((prev) => (total === 0 ? 0 : (prev + delta + total) % total));
     },
-    [visibleItems.length]
+    [total]
   );
 
-  useEffect(() => {
-    if (lightboxIdx === null) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightboxIdx(null);
-      else if (e.key === "ArrowLeft") stepLightbox(-1);
-      else if (e.key === "ArrowRight") stepLightbox(1);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxIdx, stepLightbox]);
+  const countFor = (cat: "All" | RecoveryCategory) =>
+    cat === "All"
+      ? RECENT_RECOVERIES.length
+      : RECENT_RECOVERIES.filter((i) => i.category === cat).length;
 
-  const handleCategorySelect = (cat: "All" | RecoveryCategory) => {
-    setLightboxIdx(null);
+  const selectCategory = (cat: "All" | RecoveryCategory) => {
     setActiveCategory(cat);
+    setActiveIdx(0);
+    setLightboxOpen(false);
   };
+
+// Position the sliding pill under the active tab
+useLayoutEffect(() => {
+  const measure = () => {
+    const el = tabRefs.current[FILTER_TABS.indexOf(activeCategory)];
+    if (el) setPill({ left: el.offsetLeft, width: el.offsetWidth });
+  };
+  measure();
+  window.addEventListener("resize", measure);
+  // re-measure once web fonts have loaded, since they change text widths
+  document.fonts?.ready.then(measure);
+  return () => window.removeEventListener("resize", measure);
+}, [activeCategory]);
+
+  // Keep the active thumbnail visible inside the rail (without scrolling the page)
+  useEffect(() => {
+    const rail = railRef.current;
+    const thumb = thumbRefs.current[activeIdx];
+    if (!rail || !thumb) return;
+    rail.scrollTo({
+      left: thumb.offsetLeft - rail.clientWidth / 2 + thumb.clientWidth / 2,
+      top: thumb.offsetTop - rail.clientHeight / 2 + thumb.clientHeight / 2,
+      behavior: "smooth",
+    });
+  }, [activeIdx, activeCategory]);
+
+  // Keyboard controls for the fullscreen viewer
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxOpen(false);
+      else if (e.key === "ArrowLeft") step(-1);
+      else if (e.key === "ArrowRight") step(1);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [lightboxOpen, step]);
+
+  const reveal = isVisible ? "translate-y-0 opacity-100" : "translate-y-7 opacity-0";
 
   return (
     <>
-      {/* Band 7: RECENT RECOVERIES GALLERY (Completed Field Jobs) */}
+      <style>{`
+        @keyframes rr-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        @keyframes rr-fade { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+        @keyframes rr-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .rr-progress { transform-origin: left; animation: rr-progress ${SLIDE_MS}ms linear forwards; }
+        .rr-fade { animation: rr-fade 900ms cubic-bezier(0.22,1,0.36,1) both; }
+        .rr-rise { animation: rr-rise 600ms cubic-bezier(0.22,1,0.36,1) 150ms both; }
+        .rr-rail { scrollbar-width: thin; scrollbar-color: rgba(28,39,43,0.28) transparent; }
+        @media (prefers-reduced-motion: reduce) {
+          .rr-progress, .rr-fade, .rr-rise { animation: none; }
+        }
+      `}</style>
+
       <section
         id="recoveries"
         ref={sectionRef}
-        className="scroll-mt-20 overflow-hidden bg-white py-14 sm:py-20"
+        className="relative scroll-mt-20 overflow-hidden bg-[#F3F5F7] py-16 sm:py-24"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* soft ambient glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-40 right-[-10%] h-[420px] w-[420px] rounded-full bg-[#F95E17]/10 blur-3xl"
+        />
+
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+          {/* Header + filters */}
           <div
-            className={`flex flex-col gap-5 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:flex-row lg:items-end lg:justify-between ${
-              isVisible
-                ? "translate-y-0 opacity-100"
-                : "translate-y-7 opacity-0"
-            }`}
+            className={`flex flex-col gap-6 transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:flex-row lg:items-end lg:justify-between ${reveal}`}
           >
             <SectionHeader
               headingLight="RECENT"
@@ -89,132 +157,241 @@ export function RecentRecoveriesGallery() {
               accent="orange"
             />
 
-            <div className="flex flex-wrap items-center gap-1.5">
-              {FILTER_TABS.map((cat) => {
-                const active = activeCategory === cat;
-                const label = cat === "All" ? `All (${RECENT_RECOVERIES.length})` : cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => handleCategorySelect(cat)}
-                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-all duration-200 ${
-                      active
-                        ? "bg-[#1C272B] text-white shadow-2xs"
-                        : "bg-[#F3F5F7] text-slate-600 hover:bg-slate-200/80 hover:text-[#1C272B]"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
+  <div className="w-full lg:w-auto">
+  <div
+    role="tablist"
+    aria-label="Filter recoveries by service"
+    className="relative flex w-full items-center rounded-full border border-slate-200 bg-white p-1 shadow-sm sm:inline-flex sm:w-auto"
+  >
+    <span
+      aria-hidden="true"
+      className="absolute bottom-1 top-1 rounded-full bg-[#F95E17] shadow-[0_6px_18px_rgba(249,94,23,0.35)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+      style={{ left: pill.left, width: pill.width }}
+    />
+    {FILTER_TABS.map((cat, i) => {
+      const active = activeCategory === cat;
+      return (
+        <button
+          key={cat}
+          ref={(el) => {
+            tabRefs.current[i] = el;
+          }}
+          role="tab"
+          aria-selected={active}
+          aria-label={`${cat}, ${countFor(cat)} photos`}
+          type="button"
+          onClick={() => selectCategory(cat)}
+          className={`relative z-10 min-w-0 flex-auto cursor-pointer whitespace-nowrap rounded-full px-1.5 py-2.5 text-center text-[11.5px] font-medium transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F95E17] sm:flex-none sm:px-4 sm:py-2 sm:text-[12.5px] ${
+            active ? "text-white" : "text-slate-600 hover:text-[#1C272B]"
+          }`}
+        >
+          {cat}
+          <span
+            className={`ml-1.5 hidden text-[11px] tabular-nums sm:inline ${
+              active ? "text-white/80" : "text-slate-400"
+            }`}
+          >
+            {countFor(cat)}
+          </span>
+        </button>
+      );
+    })}
+  </div>
+</div>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4 auto-rows-[165px] sm:auto-rows-[195px] lg:auto-rows-[210px]">
-            {visibleItems.map((item, idx) => {
-              const isFeatured = activeCategory === "All" && idx === 0;
-              return (
+          {/* Stage + rail */}
+          {current ? (
+            <div
+              className={`mt-10 grid gap-3 transform-gpu transition-all delay-150 duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-4 ${reveal}`}
+            >
+              {/* STAGE */}
+              <div
+                className="group relative h-[340px] overflow-hidden rounded-2xl border border-slate-200 bg-black shadow-[0_30px_60px_-28px_rgba(28,39,43,0.45)] sm:h-[460px] lg:h-[560px]"
+                onMouseEnter={() => setPaused(true)}
+                onMouseLeave={() => setPaused(false)}
+              >
+                {/* blurred backdrop fills any letterbox space */}
+                <img
+                  key={`bg-${current.id}`}
+                  src={current.image}
+                  alt=""
+                  aria-hidden="true"
+                  className="rr-fade absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl"
+                />
+                <div className="absolute inset-0 bg-black/30" />
+
+                {/* sharp photo */}
                 <button
-                  key={item.id}
                   type="button"
-                  onClick={() => setLightboxIdx(idx)}
-                  aria-label={`View recovery photo: ${item.title} — ${item.location}`}
-                  style={{
-                    transitionDelay: isVisible
-                      ? `${Math.min(idx * 40, 320)}ms`
-                      : "0ms",
-                  }}
-                  className={`group relative cursor-pointer overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100 text-left shadow-2xs transform-gpu transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-slate-300 hover:shadow-[0_14px_30px_rgba(28,39,43,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F95E17] ${
-                    isFeatured
-                      ? "col-span-2 row-span-1 lg:col-span-2 lg:row-span-2"
-                      : "col-span-1 row-span-1"
-                  } ${
-                    isVisible
-                      ? "translate-y-0 opacity-100"
-                      : "translate-y-7 opacity-0"
-                  }`}
+                  onClick={() => setLightboxOpen(true)}
+                  aria-label={`Open full-size photo: ${current.title}`}
+                  className="absolute inset-0 cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F95E17]"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={item.image}
-                    alt={`${item.title} in ${item.location}`}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                    key={current.id}
+                    src={current.image}
+                    alt={`${current.title} in ${current.location}`}
+                    className="rr-fade h-full w-full object-contain"
                   />
-
-                  {/* Subtle top-right expand affordance */}
-                  <span
-                    className="pointer-events-none absolute top-3 right-3 flex h-8 w-8 translate-y-1 items-center justify-center rounded-lg bg-[#141C20]/75 text-white opacity-0 backdrop-blur-xs transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
-                    aria-hidden="true"
-                  >
-                    <Maximize2 className="h-3.5 w-3.5" />
-                  </span>
-
-                  {/* Clean caption overlay (always visible on mobile, reveal on hover for >= sm) */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#141C20]/90 via-[#141C20]/50 to-transparent px-3 pb-2.5 pt-10 opacity-100 transition-opacity duration-300 sm:px-4 sm:pb-3.5 sm:opacity-0 sm:group-hover:opacity-100">
-                    <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#F95E17]">
-                      {item.category}
-                    </div>
-                    <div className="mt-0.5 line-clamp-1 font-heading text-[13px] font-bold text-white sm:text-[14px]">
-                      {item.title}
-                    </div>
-                    <div className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-300">
-                      <MapPin className="h-3 w-3 shrink-0" />
-                      <span className="truncate">{item.location}</span>
-                    </div>
-                  </div>
                 </button>
-              );
-            })}
-          </div>
+
+                {/* bottom info */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1012] via-[#0B1012]/70 to-transparent px-5 pb-6 pt-24 sm:px-7">
+                  <div key={`cap-${current.id}`} className="rr-rise">
+                    <span className="inline-flex items-center rounded-full border border-[#F95E17]/40 bg-[#F95E17]/15 px-2.5 py-1 text-[11px] font-semibold text-[#FF8A55]">
+                      {current.category}
+                    </span>
+                    <h3 className="mt-2.5 line-clamp-2 max-w-xl font-heading text-xl font-bold leading-tight text-white sm:text-2xl">
+                      {current.title}
+                    </h3>
+                    <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-slate-300">
+                      <MapPin className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
+                      {current.location}
+                    </p>
+                  </div>
+                </div>
+
+                {/* top-right controls */}
+                <div className="absolute right-3 top-3 flex items-center gap-2">
+                  {paused && (
+                    <span className="flex h-8 items-center gap-1.5 rounded-full bg-black/55 px-3 text-[11px] text-white/80 backdrop-blur">
+                      <Pause className="h-3 w-3" /> Paused
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setLightboxOpen(true)}
+                    aria-label="View full screen"
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition-colors hover:bg-[#F95E17]"
+                  >
+                    <Maximize2 className="h-4 w-4" />
+                  </button>
+                </div>
+
+                {/* counter */}
+                <div className="absolute left-4 top-4 rounded-full bg-black/55 px-3 py-1.5 text-[12px] font-medium tabular-nums text-white backdrop-blur">
+                  {pad(activeIdx + 1)}
+                  <span className="text-white/45"> / {pad(total)}</span>
+                </div>
+
+                {/* arrows */}
+                {total > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => step(-1)}
+                      aria-label="Previous photo"
+                      className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/45 text-white backdrop-blur transition-all hover:border-[#F95E17] hover:bg-[#F95E17] sm:opacity-0 sm:group-hover:opacity-100"
+                    >
+                      <ChevronLeft className="h-5 w-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => step(1)}
+                      aria-label="Next photo"
+                      className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/45 text-white backdrop-blur transition-all hover:border-[#F95E17] hover:bg-[#F95E17] sm:opacity-0 sm:group-hover:opacity-100"
+                    >
+                      <ChevronRight className="h-5 w-5" />
+                    </button>
+                  </>
+                )}
+
+                {/* auto-advance progress */}
+                {total > 1 && !lightboxOpen && (
+                  <div className="absolute inset-x-0 bottom-0 h-[3px] bg-white/10">
+                    <div
+                      key={`${current.id}-${activeCategory}`}
+                      className="rr-progress h-full bg-[#F95E17]"
+                      style={{ animationPlayState: paused ? "paused" : "running" }}
+                      onAnimationEnd={() => step(1)}
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* THUMBNAIL RAIL (fixed: uniform square tiles, scrolls inside its own box) */}
+              <div
+                ref={railRef}
+                className="rr-rail relative flex gap-2 overflow-x-auto p-1 lg:grid lg:h-[560px] lg:auto-rows-min lg:grid-cols-3 lg:content-start lg:gap-2 lg:overflow-x-hidden lg:overflow-y-auto"
+              >
+                {visibleItems.map((item, idx) => {
+                  const active = idx === activeIdx;
+                  return (
+                    <button
+                      key={item.id}
+                      ref={(el) => {
+                        thumbRefs.current[idx] = el;
+                      }}
+                      type="button"
+                      onClick={() => setActiveIdx(idx)}
+                      aria-label={`Show ${item.title} — ${item.location}`}
+                      aria-current={active}
+                      className={`relative block h-[68px] w-[92px] shrink-0 cursor-pointer overflow-hidden rounded-lg transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F95E17] lg:h-auto lg:w-full lg:shrink lg:self-start lg:aspect-square ${
+                        active
+                          ? "ring-2 ring-[#F95E17] ring-offset-2 ring-offset-[#F3F5F7]"
+                          : "opacity-70 hover:opacity-100"
+                      }`}
+                    >
+                      <img
+                        src={item.image}
+                        alt=""
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <p className="mt-10 text-slate-500">No recoveries in this category yet.</p>
+          )}
         </div>
       </section>
 
-      {/* Lightbox Gallery Modal */}
-      {activePhoto && lightboxIdx !== null && (
+      {/* Fullscreen viewer */}
+      {lightboxOpen && current && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={activePhoto.title}
-          onClick={() => setLightboxIdx(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1012]/92 p-4 backdrop-blur-md"
+          aria-label={current.title}
+          onClick={() => setLightboxOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1012]/95 p-3 backdrop-blur-md sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="animate-modal-pop relative flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#141C20] shadow-2xl"
+            className="animate-modal-pop relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#141C20] shadow-2xl"
           >
-            <div className="relative flex flex-1 items-center justify-center bg-black/50 p-2 sm:p-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+            <div className="relative flex min-h-0 flex-1 items-center justify-center bg-black/60 p-2 sm:p-4">
               <img
-                src={activePhoto.image}
-                alt={`${activePhoto.title} — ${activePhoto.location}`}
-                className="max-h-[62dvh] w-full max-w-[540px] rounded-lg object-contain sm:max-h-[70vh]"
+                key={current.id}
+                src={current.image}
+                alt={`${current.title} — ${current.location}`}
+                className="rr-fade max-h-[66dvh] w-full rounded-lg object-contain sm:max-h-[72dvh]"
               />
-
               <button
                 type="button"
-                onClick={() => setLightboxIdx(null)}
-                aria-label="Close recovery gallery viewer"
-                className="absolute top-3 right-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#1C272B]/90 text-white transition-colors hover:bg-[#F95E17]"
+                onClick={() => setLightboxOpen(false)}
+                aria-label="Close viewer"
+                className="absolute right-3 top-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#1C272B]/90 text-white transition-colors hover:bg-[#F95E17]"
               >
-                <X className="h-4.5 w-4.5" />
+                <X className="h-4 w-4" />
               </button>
-
-              {visibleItems.length > 1 && (
+              {total > 1 && (
                 <>
                   <button
                     type="button"
-                    onClick={() => stepLightbox(-1)}
-                    aria-label="Previous recovery photo"
+                    onClick={() => step(-1)}
+                    aria-label="Previous photo"
                     className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#141C20]/80 text-white transition-colors hover:border-[#F95E17] hover:bg-[#F95E17]"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
                   <button
                     type="button"
-                    onClick={() => stepLightbox(1)}
-                    aria-label="Next recovery photo"
+                    onClick={() => step(1)}
+                    aria-label="Next photo"
                     className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#141C20]/80 text-white transition-colors hover:border-[#F95E17] hover:bg-[#F95E17]"
                   >
                     <ChevronRight className="h-5 w-5" />
@@ -226,29 +403,26 @@ export function RecentRecoveriesGallery() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-5 py-3.5 text-white">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="rounded bg-[#F95E17]/20 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#F95E17]">
-                    {activePhoto.category}
+                  <span className="rounded bg-[#F95E17]/20 px-2 py-0.5 text-[11px] font-semibold text-[#FF8A55]">
+                    {current.category}
                   </span>
                   <span className="flex items-center gap-1 text-[12px] text-slate-300">
                     <MapPin className="h-3 w-3 text-[#60A5FA]" />
-                    {activePhoto.location}
+                    {current.location}
                   </span>
                 </div>
-                <h3 className="mt-1 font-heading text-[15px] font-bold text-white">
-                  {activePhoto.title}
-                </h3>
+                <h3 className="mt-1 font-heading text-[15px] font-bold">{current.title}</h3>
               </div>
-
               <div className="flex items-center gap-4 text-[12px] text-slate-400">
-                <span>
-                  {lightboxIdx + 1} / {visibleItems.length}
+                <span className="tabular-nums">
+                  {pad(activeIdx + 1)} / {pad(total)}
                 </span>
                 <a
                   href="#quote"
-                  onClick={() => setLightboxIdx(null)}
-                  className="rounded-full bg-[#F95E17] px-4 py-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#DF4C09]"
+                  onClick={() => setLightboxOpen(false)}
+                  className="rounded-full bg-[#F95E17] px-4 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#DF4C09]"
                 >
-                  Request Tow
+                  Request a tow
                 </a>
               </div>
             </div>

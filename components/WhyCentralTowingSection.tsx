@@ -31,7 +31,7 @@ export function WhyCentralTowingSection() {
             accent="blue"
           />
 
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-slate-600">
+          <p className="mt-5 max-w-md text-[17px] leading-relaxed text-slate-600">
             {WHY_CENTRAL_TOWING.lead}
           </p>
 
@@ -73,7 +73,7 @@ export function WhyCentralTowingSection() {
                   }`}
                 >
                   <article
-                    className={`relative w-full overflow-hidden rounded-xl bg-slate-900 shadow-[0_14px_28px_rgba(15,23,42,0.16)] transform-gpu transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:rounded-none md:-skew-x-[10deg] md:shadow-[0_16px_34px_rgba(15,23,42,0.16)] group-hover/gallery:md:opacity-80 group-hover/panel:md:-translate-y-3 group-hover/panel:md:scale-[1.03] group-hover/panel:md:!opacity-100 group-hover/panel:md:shadow-[0_26px_46px_rgba(15,23,42,0.28)] ${
+                    className={`relative w-full overflow-hidden rounded-xl bg-slate-900 shadow-[0_14px_28px_rgba(15,23,42,0.16)] transform-gpu transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:rounded-none md:-skew-x-[10deg] md:shadow-[0_16px_34px_rgba(15,23,42,0.16)] group-hover/gallery:md:opacity-80 group-hover/panel:md:z-20 group-hover/panel:md:-translate-y-3 group-hover/panel:md:scale-[1.03] group-hover/panel:md:!opacity-100 group-hover/panel:md:shadow-[0_26px_46px_rgba(15,23,42,0.28)] ${
                       isCenter
                         ? "h-[190px] md:h-[365px]"
                         : "h-[190px] md:h-[305px]"
@@ -96,14 +96,14 @@ export function WhyCentralTowingSection() {
                     />
 
                     {/* Bottom Contrast Overlay + Mobile Always-Visible / Desktop Hover Expandable Copy */}
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F172A]/95 via-[#0F172A]/75 to-transparent px-4 pt-12 pb-4 text-white transition-colors duration-300 group-hover/panel:from-[#0F172A]/95 md:via-[#0F172A]/60 md:pl-4 md:pr-6 md:pb-4">
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F172A]/95 via-[#0F172A]/75 to-transparent px-4 pt-12 pb-4 text-white transition-colors duration-300 group-hover/panel:from-[#0F172A]/95 md:via-[#0F172A]/60 md:pl-9 md:pr-6 md:pb-5">
                       <div className="md:origin-bottom-left md:skew-x-[10deg]">
                         <div className="mb-1.5 h-[2.5px] w-7 bg-[#F95E17] transition-all duration-300 group-hover/panel:w-10 md:w-6" />
-                        <h3 className="font-heading break-words text-[15px] font-extrabold leading-tight tracking-normal text-white md:text-[13px] lg:text-[13.5px]">
+                        <h3 className="font-heading break-words text-[16.5px] font-extrabold leading-tight tracking-normal text-white md:text-[14.5px] lg:text-[15px]">
                           {pillar.title}
                         </h3>
                         <div className="mt-1 grid grid-rows-[1fr] opacity-100 transition-all duration-300 ease-out md:mt-0 md:grid-rows-[0fr] md:opacity-0 md:group-hover/panel:mt-1.5 md:group-hover/panel:grid-rows-[1fr] md:group-hover/panel:opacity-100">
-                          <p className="overflow-hidden text-[12.5px] leading-snug text-slate-200 md:text-[11px] lg:text-[11.5px]">
+                          <p className="overflow-hidden text-[14px] leading-snug text-slate-200 md:text-[12.5px] lg:text-[13.5px]">
                             {pillar.description}
                           </p>
                         </div>

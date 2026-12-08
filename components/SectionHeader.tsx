@@ -44,14 +44,14 @@ export function SectionHeader({
   return (
     <div className={isCentered ? "text-center" : "text-left"}>
       <h2
-        className={`font-heading text-[24px] sm:text-[28px] tracking-wide uppercase leading-tight ${titleColor}`}
+        className={`font-heading text-[30px] sm:text-[36px] lg:text-[40px] font-bold tracking-wide uppercase leading-tight ${titleColor}`}
       >
-        <span className="font-light">{headingLight} </span>
-        <span className={`font-extrabold ${boldTitleColor}`}>{headingBold}</span>
+        <span className="font-bold">{headingLight} </span>
+        <span className={`font-bold ${boldTitleColor}`}>{headingBold}</span>
       </h2>
       {subCaption && (
         <p
-          className={`mt-1.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] ${subColor}`}
+          className={`mt-1.5 text-[13.5px] sm:text-[14px] font-semibold uppercase tracking-[0.12em] ${subColor}`}
         >
           {subCaption}
         </p>

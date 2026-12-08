@@ -1,13 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { PhoneCall, X } from "lucide-react";
 import {
   CENTRAL_TOWING_INFO,
   SERVICE_AREA_PINS,
   ServiceAreaCommunity,
 } from "@/data/centralTowingContent";
-import { US_MAP_VIEWBOX, US_STATES_PATHS } from "@/data/usStatesMapData";
+import {
+  MINNESOTA_COUNTY_PATHS,
+  MINNESOTA_MAP_VIEWBOX,
+} from "@/data/minnesotaMapData";
 import { SectionHeader } from "@/components/SectionHeader";
 import { useScrollReveal } from "@/lib/useScrollReveal";
 
@@ -21,76 +29,64 @@ interface MapPinPlacement {
   tooltipAlignClass: string;
 }
 
-// 5 strictly selectable Central Towing service areas centered around Central Minnesota
+// Fallback only: used if the automatic pin-to-county detection finds nothing.
+// Normally every county that contains a pin is detected and filled automatically.
+const FALLBACK_PINNED_COUNTY_IDS = ["27145", "27009", "27141"];
+
+const BRAND_ORANGE = "#F95E17";
+const BRAND_ORANGE_HOVER = "#FF7A3D";
+
+// Mobile: crop the canvas to Minnesota so the map fills the phone screen.
+// Format: "minX minY width height". Smaller width/height = bigger map.
+// Tighter option focused on the St. Cloud area: "300 200 300 330"
+const MOBILE_MAP_VIEWBOX = "245 80 495 480";
+
 const MAP_PIN_COORDS: Record<string, MapPinPlacement> = {
   "St. Cloud HQ": {
     name: "St. Cloud HQ",
-    x: 545,
-    y: 156,
+    x: 452,
+    y: 358,
     labelAlign: "right",
-    labelDx: 16,
-    labelDy: 4,
+    labelDx: 15,
+    labelDy: 5,
     tooltipAlignClass: "translate-x-7 -translate-y-1/4",
   },
   Sartell: {
     name: "Sartell",
-    x: 530,
-    y: 74,
+    x: 446,
+    y: 304,
     labelAlign: "right",
-    labelDx: 16,
-    labelDy: -8,
-    tooltipAlignClass: "translate-x-7 translate-y-1",
+    labelDx: 15,
+    labelDy: -6,
+    tooltipAlignClass: "translate-x-7 -translate-y-1/2",
   },
   "Sauk Rapids": {
     name: "Sauk Rapids",
-    x: 604,
-    y: 114,
+    x: 502,
+    y: 326,
     labelAlign: "right",
-    labelDx: 16,
-    labelDy: -6,
+    labelDx: 15,
+    labelDy: -5,
     tooltipAlignClass: "translate-x-7 -translate-y-1/2",
   },
   "Waite Park": {
     name: "Waite Park",
-    x: 472,
-    y: 146,
+    x: 406,
+    y: 344,
     labelAlign: "left",
-    labelDx: -16,
-    labelDy: -6,
+    labelDx: -15,
+    labelDy: -5,
     tooltipAlignClass: "-translate-x-[calc(100%+24px)] -translate-y-1/2",
   },
   "St. Joseph": {
     name: "St. Joseph",
-    x: 506,
-    y: 226,
+    x: 388,
+    y: 386,
     labelAlign: "left",
-    labelDx: -16,
-    labelDy: -6,
+    labelDx: -15,
+    labelDy: -5,
     tooltipAlignClass: "-translate-x-[calc(100%+24px)] -translate-y-1/2",
   },
-};
-
-const SUBTLE_STATE_ABBR: Record<string, string> = {
-  Washington: "WA",
-  Montana: "MT",
-  "North Dakota": "ND",
-  Wisconsin: "WI",
-  Michigan: "MI",
-  California: "CA",
-  Nevada: "NV",
-  Colorado: "CO",
-  Nebraska: "NE",
-  Iowa: "IA",
-  Illinois: "IL",
-  Arizona: "AZ",
-  "New Mexico": "NM",
-  Texas: "TX",
-  Missouri: "MO",
-  Tennessee: "TN",
-  Georgia: "GA",
-  Florida: "FL",
-  Pennsylvania: "PA",
-  "New York": "NY",
 };
 
 function getRouteCurvePath(
@@ -152,7 +148,7 @@ function TooltipCardContent({
           )}
         </div>
 
-        <p className="mt-1.5 text-[12px] leading-relaxed text-slate-600">
+        <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
           {pin.note}
         </p>
 
@@ -179,10 +175,51 @@ export function CoverageAreaSection() {
   const { ref: mapRef, isVisible: mapVisible } =
     useScrollReveal<HTMLDivElement>(0.16);
 
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const pathRefs = useRef<Record<string, SVGPathElement | null>>({});
+  const [pinnedIds, setPinnedIds] = useState<Set<string>>(new Set());
+
+  // Phones get a cropped, zoomed-in map so Minnesota fills the screen.
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  // Find the county under every pin tip, so ALL pinned areas get filled orange.
+  useLayoutEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const found = new Set<string>();
+    const probe = svg.createSVGPoint();
+    // tip first, then tiny offsets in case a tip sits exactly on a county border
+    const offsets: Array<[number, number]> = [[0, 0], [0, -3], [3, 0], [-3, 0], [0, 3]];
+
+    Object.values(MAP_PIN_COORDS).forEach((pin) => {
+      for (const [ox, oy] of offsets) {
+        probe.x = pin.x + ox;
+        probe.y = pin.y + oy;
+        const hit = MINNESOTA_COUNTY_PATHS.find((county) =>
+          pathRefs.current[county.id]?.isPointInFill(probe)
+        );
+        if (hit) {
+          found.add(hit.id);
+          break;
+        }
+      }
+    });
+
+    setPinnedIds(found.size ? found : new Set(FALLBACK_PINNED_COUNTY_IDS));
+  }, []);
+
   const [selectedPinName, setSelectedPinName] = useState<string>("");
   const [hoveredPinName, setHoveredPinName] = useState<string>("");
   const [elevatedState, setElevatedState] = useState<{
-    name: string;
+    id: string;
     active: boolean;
   } | null>(null);
 
@@ -204,8 +241,11 @@ export function CoverageAreaSection() {
     (!hoveredPinName || hoveredPinName === selectedPinName);
 
   const elevatedShape = elevatedState
-    ? US_STATES_PATHS.find((s) => s.name === elevatedState.name) ?? null
+    ? MINNESOTA_COUNTY_PATHS.find((c) => c.id === elevatedState.id) ?? null
     : null;
+  const elevatedIsCore = elevatedShape
+    ? pinnedIds.has(elevatedShape.id)
+    : false;
 
   const selectedRoutePath =
     selectedPin && selectedPin.name !== "St. Cloud HQ" && selectedCoord
@@ -234,14 +274,14 @@ export function CoverageAreaSection() {
           <SectionHeader
             headingLight="COVERAGE"
             headingBold="AREA"
-            subCaption="SELECT ANY OF OUR 5 CENTRAL MINNESOTA SERVICE AREAS"
+            subCaption="Built for Minnesota roads."
             align="left"
             theme="light"
             accent="blue"
           />
         </div>
 
-        {/* Full-Width Interactive Monochrome US Map Canvas (Locked to the 5 areas) */}
+        {/* Full-Width Interactive Map Canvas (Locked to the 5 areas) */}
         <div
           ref={mapRef}
           className={`relative mt-6 w-full select-none bg-[#EAECEB] pb-8 sm:pb-12 transform-gpu transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -252,7 +292,8 @@ export function CoverageAreaSection() {
         >
           <div className="relative mx-auto w-full max-w-[1440px]">
             <svg
-              viewBox={US_MAP_VIEWBOX}
+              ref={svgRef}
+              viewBox={isMobile ? MOBILE_MAP_VIEWBOX : MINNESOTA_MAP_VIEWBOX}
               preserveAspectRatio="xMidYMid meet"
               role="img"
               aria-label={
@@ -266,7 +307,7 @@ export function CoverageAreaSection() {
                 );
                 setHoveredPinName("");
               }}
-              className="block h-[290px] w-full sm:h-[430px] lg:h-[540px]"
+              className="block h-[350px] w-full sm:h-[430px] lg:h-[540px]"
             >
               <defs>
                 <radialGradient id="activeAreaHalo" cx="50%" cy="50%" r="50%">
@@ -304,16 +345,22 @@ export function CoverageAreaSection() {
                 }
               />
 
-              {/* Contiguous US State Vector Polygons (Uniform Default Color + Hover Hit Targets) */}
+              {/* Minnesota County Polygons: pinned (core) counties are filled brand orange */}
               <g>
-                {US_STATES_PATHS.map((state) => {
+                {MINNESOTA_COUNTY_PATHS.map((county) => {
                   const isLifted =
-                    elevatedState?.active && elevatedState.name === state.name;
+                    elevatedState?.active && elevatedState.id === county.id;
+                  const isCore = pinnedIds.has(county.id);
+                  const baseFill = isCore ? BRAND_ORANGE : "#E1E3E2";
+                  const liftedFill = isCore ? BRAND_ORANGE_HOVER : "#D6DADA";
                   return (
                     <path
-                      key={state.name}
-                      d={state.d}
-                      fill={isLifted ? "#D6DADA" : "#E1E3E2"}
+                      key={county.id}
+                      ref={(el) => {
+                        pathRefs.current[county.id] = el;
+                      }}
+                      d={county.d}
+                      fill={isLifted ? liftedFill : baseFill}
                       stroke="#FFFFFF"
                       strokeOpacity={0.95}
                       strokeWidth={1}
@@ -322,11 +369,11 @@ export function CoverageAreaSection() {
                       }}
                       className="cursor-pointer transition-colors duration-200"
                       onMouseEnter={() =>
-                        setElevatedState({ name: state.name, active: true })
+                        setElevatedState({ id: county.id, active: true })
                       }
                       onMouseLeave={() =>
                         setElevatedState((prev) =>
-                          prev && prev.name === state.name
+                          prev && prev.id === county.id
                             ? { ...prev, active: false }
                             : prev
                         )
@@ -336,34 +383,10 @@ export function CoverageAreaSection() {
                 })}
               </g>
 
-              {/* Clean Minimal State Labels */}
-              <g pointerEvents="none">
-                {US_STATES_PATHS.map((state) => {
-                  const abbr = SUBTLE_STATE_ABBR[state.name];
-                  if (!abbr) return null;
-                  const isHiddenUnderLift = elevatedState?.name === state.name;
-                  return (
-                    <text
-                      key={`lbl-${state.name}`}
-                      x={state.cx}
-                      y={state.cy}
-                      textAnchor="middle"
-                      fontSize="8.5"
-                      fontWeight="600"
-                      letterSpacing="0.08em"
-                      fill="#9CA3AF"
-                      opacity={isHiddenUnderLift ? 0 : 0.7}
-                    >
-                      {abbr}
-                    </text>
-                  );
-                })}
-              </g>
-
-              {/* Top Paint Layer: Subtle Smooth State Highlight & Elevation on Hover */}
+              {/* Top Paint Layer: Subtle Smooth County Highlight & Elevation on Hover */}
               {elevatedShape && (
                 <g
-                  key={elevatedShape.name}
+                  key={elevatedShape.id}
                   pointerEvents="none"
                   className={
                     elevatedState?.active
@@ -373,42 +396,42 @@ export function CoverageAreaSection() {
                 >
                   <path
                     d={elevatedShape.d}
-                    fill="#EAECEC"
+                    fill={elevatedIsCore ? BRAND_ORANGE_HOVER : "#EAECEC"}
                     stroke="#FFFFFF"
                     strokeWidth={1.5}
                   />
-                  {SUBTLE_STATE_ABBR[elevatedShape.name] && (
+                  {elevatedShape.name && (
                     <text
                       x={elevatedShape.cx}
                       y={elevatedShape.cy}
                       textAnchor="middle"
                       fontSize="8.5"
                       fontWeight="700"
-                      letterSpacing="0.08em"
-                      fill="#64748B"
+                      letterSpacing="0.06em"
+                      fill={elevatedIsCore ? "#FFFFFF" : "#64748B"}
                     >
-                      {SUBTLE_STATE_ABBR[elevatedShape.name]}
+                      {elevatedShape.name.toUpperCase()}
                     </text>
                   )}
                 </g>
               )}
 
-              {/* Subtle Animated Dispatch Connection Line (St. Cloud HQ -> Selected Area) */}
+              {/* Animated Dispatch Connection Line (St. Cloud HQ -> Selected Area) */}
               {selectedRoutePath && (
                 <g pointerEvents="none">
                   <path
                     d={selectedRoutePath}
                     fill="none"
-                    stroke="#CBD5E1"
-                    strokeWidth="1.5"
-                    strokeOpacity="0.65"
+                    stroke="#FFFFFF"
+                    strokeWidth="2.6"
+                    strokeOpacity="0.7"
                   />
                   <path
                     d={selectedRoutePath}
                     fill="none"
-                    stroke="#F95E17"
+                    stroke="#1E293B"
                     strokeWidth="1.9"
-                    strokeOpacity="0.78"
+                    strokeOpacity="0.85"
                     strokeDasharray="6 5"
                     strokeLinecap="round"
                     className="animate-route-flow"
@@ -438,9 +461,9 @@ export function CoverageAreaSection() {
                     cy={selectedCoord.y}
                     r="16"
                     fill="none"
-                    stroke="#F95E17"
-                    strokeWidth="1.3"
-                    strokeOpacity="0.38"
+                    stroke="#FFFFFF"
+                    strokeWidth="1.5"
+                    strokeOpacity="0.7"
                   >
                     <animate
                       attributeName="r"
@@ -450,7 +473,7 @@ export function CoverageAreaSection() {
                     />
                     <animate
                       attributeName="stroke-opacity"
-                      values="0.42;0.06;0.42"
+                      values="0.8;0.1;0.8"
                       dur="2.8s"
                       repeatCount="indefinite"
                     />
@@ -465,7 +488,8 @@ export function CoverageAreaSection() {
                   if (!c) return null;
                   const isSelected = pin.name === selectedPinName;
                   const isHovered = pin.name === hoveredPinName;
-                  const pinFill = isSelected ? "#F95E17" : "#1E293B";
+                  // Pins stay dark so they stand out on the orange counties
+                  const pinFill = "#1E293B";
                   const markerScale = isSelected
                     ? 1.22
                     : isHovered
@@ -521,15 +545,15 @@ export function CoverageAreaSection() {
                         {/* Large invisible hit target for easy desktop hover & mobile tap */}
                         <circle r="26" cy="-12" fill="transparent" />
 
-                        {/* Subtle Orange Pulse Ring on Marker Hover */}
+                        {/* White Pulse Ring on Marker Hover (visible on orange) */}
                         {isHovered && (
                           <circle
                             cx="0"
                             cy="-19.8"
                             r="12.5"
                             fill="none"
-                            stroke="#F95E17"
-                            strokeWidth="1.6"
+                            stroke="#FFFFFF"
+                            strokeWidth="1.8"
                             pointerEvents="none"
                             className="animate-pin-hover-pulse"
                           />
@@ -548,10 +572,8 @@ export function CoverageAreaSection() {
                           <path
                             d="M0,0 C-7.5,-8.2 -12,-14.2 -12,-19.8 A12,12 0 1,1 12,-19.8 C12,-14.2 7.5,-8.2 0,0 Z"
                             fill={pinFill}
-                            stroke={
-                              isHovered && !isSelected ? "#F95E17" : "#FFFFFF"
-                            }
-                            strokeWidth={isHovered && !isSelected ? "1.8" : "1.6"}
+                            stroke="#FFFFFF"
+                            strokeWidth="1.6"
                             style={{ transition: "fill 220ms ease, stroke 220ms ease" }}
                           />
                           <circle
@@ -565,24 +587,19 @@ export function CoverageAreaSection() {
                           <circle cx="0" cy="-19.8" r="2.7" fill="#FFFFFF" />
                         </g>
 
-                        {/* Crisp Area Label */}
+                        {/* Crisp Area Label (dark text with a light outline, readable on orange) */}
                         <text
                           x={c.labelDx}
                           y={c.labelDy}
                           textAnchor={textAnchor}
                           fontSize={isSelected || isHovered ? "13" : "12"}
                           fontWeight="800"
-                          fill={
-                            isSelected
-                              ? "#C2410C"
-                              : isHovered
-                              ? "#EA580C"
-                              : "#1E293B"
-                          }
-                          stroke="#EAECEB"
+                          fill="#1E293B"
+                          stroke="#FFFFFF"
                           strokeWidth="3.5"
+                          strokeLinejoin="round"
                           paintOrder="stroke"
-                          style={{ transition: "fill 200ms ease" }}
+                          style={{ transition: "font-size 200ms ease" }}
                         >
                           {pin.name}
                         </text>
@@ -593,7 +610,7 @@ export function CoverageAreaSection() {
               </g>
             </svg>
 
-            {/* Desktop: Floating Premium Corporate Information Tooltip Anchored Next to Pin */}
+            {/* Desktop: Floating Information Tooltip Anchored Next to Pin */}
             {tooltipPin && tooltipCoord && (
               <div
                 style={{

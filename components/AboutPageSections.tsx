@@ -54,7 +54,7 @@ export function OurStorySection() {
         }`}
       >
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#2767C9]">
+          <div className="inline-flex items-center gap-2 text-[13.5px] font-bold uppercase tracking-[0.14em] text-[#2767C9]">
             <span className="h-[2px] w-7 bg-[#2767C9]" />
             <span>{story.eyebrow}</span>
           </div>
@@ -112,7 +112,7 @@ export function OurStorySection() {
             {story.paragraphs.map((paragraph, idx) => (
               <p
                 key={idx}
-                className="text-[16px] leading-[1.8] text-slate-600"
+                className="text-[17.5px] leading-[1.8] text-slate-600"
               >
                 {paragraph}
               </p>
@@ -122,7 +122,7 @@ export function OurStorySection() {
               <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#2767C9]">
                 {story.founderLabel}
               </div>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600">
+              <p className="mt-1.5 text-[15.5px] leading-relaxed text-slate-600">
                 {story.founderQuote}
               </p>
             </div>
@@ -223,7 +223,7 @@ export function AboutWhyChooseSection() {
           }`}
         >
           <div>
-            <div className="inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#2767C9]">
+            <div className="inline-flex items-center gap-2 text-[13.5px] font-bold uppercase tracking-[0.14em] text-[#2767C9]">
               <span className="h-[2px] w-7 bg-[#2767C9]" />
               <span>{whyChoose.eyebrow}</span>
             </div>
@@ -232,7 +232,7 @@ export function AboutWhyChooseSection() {
             </h2>
           </div>
 
-          <p className="max-w-md text-[15px] leading-relaxed text-slate-600">
+          <p className="max-w-md text-[17px] leading-relaxed text-slate-600">
             {whyChoose.lead}
           </p>
         </div>
@@ -275,11 +275,11 @@ export function AboutWhyChooseSection() {
                   />
                 </div>
 
-                <h3 className="mt-5 text-[19px] font-bold tracking-tight text-[#17232C] transition-colors duration-300 group-hover:text-[#F26724]">
+                <h3 className="mt-5 text-[20px] font-bold tracking-tight text-[#17232C] transition-colors duration-300 group-hover:text-[#F26724]">
                   {item.title}
                 </h3>
 
-                <p className="mt-2.5 text-[14.5px] leading-relaxed text-slate-600">
+                <p className="mt-2.5 text-[16px] leading-relaxed text-slate-600">
                   {item.description}
                 </p>
               </div>
@@ -309,7 +309,7 @@ export function EquipmentGallerySection() {
           }`}
         >
           <div>
-            <div className="inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#F26724]">
+            <div className="inline-flex items-center gap-2 text-[13.5px] font-bold uppercase tracking-[0.14em] text-[#F26724]">
               <span className="h-[2px] w-7 bg-[#F26724]" />
               <span>{equipment.eyebrow}</span>
             </div>
@@ -318,7 +318,7 @@ export function EquipmentGallerySection() {
             </h2>
           </div>
 
-          <p className="max-w-lg text-[14.5px] leading-relaxed text-slate-300">
+          <p className="max-w-lg text-[16.5px] leading-relaxed text-slate-300">
             {equipment.lead}
           </p>
         </div>
@@ -348,10 +348,10 @@ export function EquipmentGallerySection() {
                 <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2767C9]">
                   {item.spec}
                 </div>
-                <h3 className="mt-1.5 text-[18px] font-bold text-[#F5F6F7]">
+                <h3 className="mt-1.5 text-[19.5px] font-bold text-[#F5F6F7]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-slate-300">
+                <p className="mt-2 text-[15.5px] leading-relaxed text-slate-300">
                   {item.description}
                 </p>
               </div>
@@ -390,7 +390,7 @@ export function OurCommitmentSection() {
         }`}
       >
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#F26724]">
+          <div className="inline-flex items-center gap-2 text-[13.5px] font-bold uppercase tracking-[0.14em] text-[#F26724]">
             <span className="h-[2px] w-7 bg-[#F26724]" />
             <span>{commitment.eyebrow}</span>
           </div>
@@ -416,10 +416,10 @@ export function OurCommitmentSection() {
               <div className="text-[26px] font-bold leading-none tabular-nums tracking-tight text-[#F26724] sm:text-[28px]">
                 {pillar.number}
               </div>
-              <h3 className="mt-4 text-[16px] font-bold text-white">
+              <h3 className="mt-4 text-[18px] font-bold text-white">
                 {pillar.title}
               </h3>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-slate-300">
+              <p className="mt-2 text-[15px] leading-relaxed text-slate-300">
                 {pillar.detail}
               </p>
             </div>
@@ -447,13 +447,13 @@ export function AboutFinalCtaSection() {
       >
         <div className="flex flex-col items-start justify-between gap-7 rounded-lg border border-slate-200 bg-white p-6 sm:p-12 lg:flex-row lg:items-center lg:gap-8">
           <div className="max-w-2xl">
-            <div className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#2767C9]">
+            <div className="text-[13.5px] font-bold uppercase tracking-[0.14em] text-[#2767C9]">
               {finalCta.eyebrow}
             </div>
             <h2 className="mt-2.5 text-[24px] font-bold leading-tight tracking-tight text-[#17232C] sm:text-[32px]">
               {finalCta.headline}
             </h2>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-slate-600 sm:text-[15px]">
+            <p className="mt-3 text-[16px] leading-relaxed text-slate-600 sm:text-[17px]">
               {finalCta.subtext}
             </p>
             <div className="mt-3 text-[13px] font-medium text-slate-500">

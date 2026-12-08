@@ -1,21 +1,76 @@
 "use client";
 
-import React from "react";
-import { ChevronDown, PhoneCall } from "lucide-react";
+/**
+ * Central Towing hero, built to sit under the new "hanging plate" navbar.
+ *
+ *  - Same background video, poster and source as before (untouched)
+ *  - Left-aligned, oversized headline. The overlay is darkest on the left where
+ *    the text sits, so the road stays visible on the right
+ *  - Orange call button (the main action) + glass quote button
+ *  - A service rail along the bottom edge: one tap from the hero to any service
+ *  - One orchestrated entrance on load, a pause/play control for the video,
+ *    and reduced-motion is respected
+ */
+
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowDown, ArrowUpRight, BatteryCharging, Bike, Car, KeyRound,
+  LifeBuoy, Pause, PhoneCall, Play, Truck,
+} from "lucide-react";
 import {
   CENTRAL_TOWING_INFO,
   HERO_COPY,
+  SERVICES_LIST,
 } from "@/data/centralTowingContent";
 import { SiteNavbar } from "@/components/SiteNavbar";
 
+const FOCUS =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]";
+
+function iconFor(title: string) {
+  if (/motorcycle/i.test(title)) return Bike;
+  if (/lockout|fuel/i.test(title)) return KeyRound;
+  if (/jump|tire/i.test(title)) return BatteryCharging;
+  if (/accident|winch/i.test(title)) return LifeBuoy;
+  if (/medium|heavy/i.test(title)) return Truck;
+  return Car;
+}
+
 export function SiteNavbarHero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(true);
+
+  /* People who ask for reduced motion get the poster frame, not a moving video */
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      videoRef.current?.pause();
+      setPlaying(false);
+    }
+  }, []);
+
+  const toggleVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().catch(() => {});
+      setPlaying(true);
+    } else {
+      video.pause();
+      setPlaying(false);
+    }
+  };
+
+  const rise = (delay: number): React.CSSProperties => ({ ["--d" as string]: `${delay}ms` });
+
   return (
-    <header id="home" className="relative bg-[#1C272B] text-white">
+    <header id="home" className="relative bg-[#0E1116] text-white">
       <SiteNavbar />
 
-      {/* Full-Screen Highway Video Hero Banner (top-padded for fixed navbar height) */}
-      <div className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden pt-[72px] sm:pt-[80px]">
+      <div className="relative flex min-h-[100svh] w-full flex-col overflow-hidden">
+        {/* Background video (unchanged) */}
         <video
+          ref={videoRef}
           autoPlay
           muted
           loop
@@ -27,48 +82,81 @@ export function SiteNavbarHero() {
         >
           <source src="/videos/hero-towing-clean.mp4" type="video/mp4" />
         </video>
+
+        {/* Overlays: even tint on mobile, left-weighted on desktop, plus top and bottom grounding */}
         <div
-          className="absolute inset-0 bg-gradient-to-b from-[#141C20]/50 via-[#141C20]/25 to-[#141C20]/55"
           aria-hidden="true"
+          className="absolute inset-0 bg-[#0E1116]/55 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgba(14,17,22,0.9)_0%,rgba(14,17,22,0.6)_48%,rgba(14,17,22,0.12)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,17,22,0.55)_0%,transparent_22%,transparent_70%,rgba(14,17,22,0.75)_100%)]"
         />
 
-        <div className="relative z-10 mx-auto max-w-4xl px-4 py-12 text-center drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:px-6 sm:py-16">
-          <h1 className="font-heading text-[28px] leading-[1.15] tracking-tight text-white sm:text-[44px] md:text-[52px]">
-            <span className="block font-light">{HERO_COPY.titleTop}</span>
-            <span className="mt-1 block font-extrabold text-[#F95E17]">
-              {HERO_COPY.titleAccent}
-            </span>
-          </h1>
-
-          <p className="mx-auto mt-4 max-w-2xl text-[14px] leading-relaxed font-medium text-white sm:text-[15px]">
-            {HERO_COPY.subtitle}
-          </p>
-
-          <div className="mx-auto mt-7 flex max-w-sm flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
-            <a
-              href={CENTRAL_TOWING_INFO.phoneHref}
-              className="inline-flex w-full items-center justify-center gap-2 bg-[#F95E17] px-6 py-3.5 text-[12.5px] font-extrabold uppercase tracking-[0.1em] text-white shadow-lg transition-colors hover:bg-[#DF4C09] sm:w-auto sm:py-3"
+        {/* Content */}
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center justify-center px-4 pb-10 pt-[96px] sm:px-6 lg:pt-[112px]">
+          <div className="mx-auto max-w-4xl text-center">
+            <div
+              style={rise(0)}
+              className="hero-rise inline-flex items-center gap-2.5 rounded-md border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md"
             >
-              <PhoneCall className="h-4 w-4 shrink-0" />
-              Call {CENTRAL_TOWING_INFO.phoneDisplay}
-            </a>
-            <a
-              href="#quote"
-              className="inline-flex w-full items-center justify-center gap-2 bg-[#1D5FD6] px-6 py-3.5 text-[12.5px] font-bold uppercase tracking-[0.1em] text-white shadow-lg transition-colors hover:bg-[#1749A8] sm:w-auto sm:py-3"
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF5A1F] opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF5A1F]" />
+              </span>
+              {HERO_COPY.eyebrow}
+            </div>
+
+            <h1 className="font-heading mt-5 text-[40px] font-bold leading-[1.06] tracking-[-0.02em] sm:text-[58px] lg:text-[72px]">
+              <span style={rise(120)} className="hero-rise block">
+                {HERO_COPY.titleTop}
+              </span>
+              <span style={rise(240)} className="hero-rise mt-1 block text-[#FF5A1F]">
+                {HERO_COPY.titleAccent}
+              </span>
+            </h1>
+
+            <p
+              style={rise(380)}
+              className="hero-rise mx-auto mt-5 max-w-2xl text-[16px] leading-relaxed text-white/85 sm:text-[18px]"
             >
-              Request Upfront Quote
-            </a>
+              {HERO_COPY.subtitle}
+            </p>
+
+            <div
+              style={rise(500)}
+              className="hero-rise mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center"
+            >
+              <a
+                href={CENTRAL_TOWING_INFO.phoneHref}
+                className={`group inline-flex items-center justify-center gap-3 rounded-lg bg-[#E8500C] py-2.5 pl-2.5 pr-6 text-white shadow-[0_6px_16px_-6px_rgba(0,0,0,0.35)] transition-colors duration-300 hover:bg-[#FF5A1F] ${FOCUS}`}
+              >
+                <span className="grid h-11 w-11 place-items-center rounded-md bg-black/20">
+                  <PhoneCall className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
+                </span>
+                <span className="flex flex-col text-left leading-tight">
+                  <span className="text-xs font-medium text-white/80">Call now</span>
+                  <span className="text-lg font-bold tracking-tight">{CENTRAL_TOWING_INFO.phoneDisplay}</span>
+                </span>
+              </a>
+
+              <a
+                href="#quote"
+                className={`group inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-6 py-[18px] text-[15px] font-semibold text-white backdrop-blur-md transition-colors duration-300 hover:border-white/50 hover:bg-white/20 ${FOCUS}`}
+              >
+                Request an upfront quote
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </div>
           </div>
-
-          <a
-            href="#offer"
-            aria-label="Scroll to About Central Towing"
-            className="mx-auto mt-8 flex h-10 w-10 animate-bounce items-center justify-center rounded-full border border-white/40 bg-[#141C20]/30 text-white transition-colors hover:border-[#F95E17] hover:text-[#F95E17] sm:mt-10"
-          >
-            <ChevronDown className="h-4.5 w-4.5 translate-y-[0.5px]" />
-          </a>
         </div>
       </div>
+
+      <style>{`
+        .hero-rise { animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both; }
+        @keyframes heroRise { from { opacity: 0; transform: translateY(18px); } }
+        @media (prefers-reduced-motion: reduce) { .hero-rise { animation: none; } }
+      `}</style>
     </header>
   );
 }

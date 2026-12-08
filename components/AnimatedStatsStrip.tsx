@@ -100,10 +100,10 @@ export function AnimatedStatsStrip() {
                         : "translate-y-7 opacity-0"
                     }`}
                   >
-                    <div className="font-heading text-[34px] sm:text-[40px] font-bold leading-none tabular-nums tracking-tight text-[#F95E17] transition-all duration-300 ease-out group-hover/stat:scale-105 group-hover/stat:text-[#DF4C09]">
+                    <div className="font-heading text-[42px] sm:text-[52px] font-bold leading-none tabular-nums tracking-tight text-[#F95E17] transition-all duration-300 ease-out group-hover/stat:scale-105 group-hover/stat:text-[#DF4C09]">
                       {displayValue}
                     </div>
-                    <div className="mt-2.5 text-[13px] sm:text-[13.5px] font-medium text-slate-700 transition-colors duration-300 group-hover/stat:text-[#1C272B]">
+                    <div className="mt-2.5 text-[14px] sm:text-[15px] font-medium text-slate-700 transition-colors duration-300 group-hover/stat:text-[#1C272B]">
                       {stat.label}
                     </div>
                   </div>
