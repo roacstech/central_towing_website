@@ -9,6 +9,7 @@ import {
 } from "@/data/centralTowingContent";
 import { SiteNavbar } from "@/components/SiteNavbar";
 import { FooterSection } from "@/components/FaqMapAndFooter";
+import { useLanguage } from "@/components/LanguageProvider";
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
@@ -363,7 +364,20 @@ function Hero() {
   );
 }
 
+const ES_STORY = {
+  heading: "Construido Alrededor de Ayuda Tranquila y Confiable Cuando Más Lo Necesitas",
+  paragraphs: [
+    "El propietario Mustafe Abdulahi comenzó Central Towing desde su hogar con una sola grúa en 2023, haciendo crecer el negocio a tres grúas para su apertura el 21 de julio en 1136 Kuhn Drive en el sur de St. Cloud. Abierto 24/7 en St. Cloud, Sartell, Sauk Rapids y comunidades cercanas, Central Towing ofrece asistencia vial, grúa ligera para autos y SUVs, grúa para motocicletas, recuperación de accidentes y rescate con cable para vehículos atascados en nieve y lodo.",
+    "La apertura de Central Towing marca el tercer negocio de Abdulahi en St. Cloud, junto con Jijiga Restaurant y Samatar Wireless. \"Estoy muy emocionado por esta gran oportunidad y lugar, que tiene todo lo que una empresa de grúas necesita\", dijo Abdulahi, señalando que se sintió atraído al remolque para servir a conductores de toda la comunidad. A medida que el negocio crece, también planea agregar un taller mecánico en el sitio.",
+    "Aunque muchas personas tienen una percepción negativa de las empresas de grúas, Abdulahi ve el lado positivo de ayudar a otros en días difíciles cuando quedan varados o sufren un accidente. Central Towing prioriza tiempos de espera cortos y a menudo lleva botellas de agua fría para atender a sus clientes.",
+  ],
+  founderQuote:
+    "Hay una percepción de que somos los malos de las grúas, pero cuando nos necesitas, podemos ayudarte y alegrarte el día.",
+};
+
 function Story() {
+  const { lang } = useLanguage();
+  const isEs = lang === "es";
   const s = C.story;
   const { ref: qRef, inView: qIn } = useInView<HTMLQuoteElement>(0.3);
   return (
@@ -377,10 +391,10 @@ function Story() {
 
           <div className="lg:col-span-7">
             <h2 className={H2}>
-              <RiseText text={s.heading} />
+              <RiseText text={isEs ? ES_STORY.heading : s.heading} />
             </h2>
             <div className="mt-10 space-y-7">
-              {s.paragraphs.map((p, i) => (
+              {(isEs ? ES_STORY.paragraphs : s.paragraphs).map((p, i) => (
                 <ScrollText key={i} text={p} className="max-w-[66ch] text-[17px] leading-[1.75] text-[#1C272B] sm:text-[18px]" />
               ))}
             </div>
@@ -398,7 +412,7 @@ function Story() {
                 }}
               />
               <p className="font-heading text-[20px] font-medium leading-[1.5] text-[#1C272B] sm:text-[23px]">
-                {s.founderQuote}
+                {isEs ? ES_STORY.founderQuote : s.founderQuote}
               </p>
               <footer className="mt-4 text-[13.5px] font-medium text-slate-500">{s.founderLabel}</footer>
             </blockquote>
@@ -631,6 +645,8 @@ function Commitment() {
 }
 
 function Contact() {
+  const { lang } = useLanguage();
+  const isEs = lang === "es";
   const f = C.finalCta;
 
   return (
@@ -639,7 +655,7 @@ function Contact() {
         className="group/road relative mx-auto max-w-6xl overflow-hidden rounded-[22px] border border-slate-200 bg-white px-6 pb-28 pt-14 shadow-[0_24px_60px_-24px_rgba(28,39,43,0.18)] sm:px-14 sm:pt-20"
       >
         <h2 className="max-w-3xl font-heading text-4xl font-bold leading-[1.05] tracking-tight text-[#1C272B] sm:text-6xl">
-          <RiseText text={f.headline} />
+          <RiseText text={isEs ? "¿Necesitas Asistencia Vial o una Cotización Ahora Mismo?" : f.headline} />
         </h2>
         <p className="mt-6 max-w-xl text-[16.5px] leading-relaxed text-slate-600">{f.subtext}</p>
 

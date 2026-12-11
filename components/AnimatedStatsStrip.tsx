@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { STATS_ITEMS } from "@/data/centralTowingContent";
+import { useLanguage } from "@/components/LanguageProvider";
+import { ES_COPY } from "@/data/translationsEs";
 
 const STAT_FORMATTERS: Record<string, (progress: number) => string> = {
   since: (p) => `${Math.round(2005 + 17 * p)}`,
@@ -11,6 +13,8 @@ const STAT_FORMATTERS: Record<string, (progress: number) => string> = {
 };
 
 export function AnimatedStatsStrip() {
+  const { lang } = useLanguage();
+  const isEs = lang === "es";
   const sectionRef = useRef<HTMLElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [progress, setProgress] = useState<number>(1);
@@ -104,7 +108,9 @@ export function AnimatedStatsStrip() {
                       {displayValue}
                     </div>
                     <div className="mt-2.5 text-[14px] sm:text-[15px] font-medium text-slate-700 transition-colors duration-300 group-hover/stat:text-[#1C272B]">
-                      {stat.label}
+                      {isEs
+                        ? ES_COPY.stats.find((s) => s.id === stat.id)?.label ?? stat.label
+                        : stat.label}
                     </div>
                   </div>
                 </div>

@@ -28,6 +28,8 @@ import {
   LifeBuoy, MapPin, Menu, PhoneCall, Truck, X,
 } from "lucide-react";
 import { CENTRAL_TOWING_INFO, SERVICES_LIST } from "@/data/centralTowingContent";
+import { ES_COPY } from "@/data/translationsEs";
+import { useLanguage } from "@/components/LanguageProvider";
 
 /* -------------------------------------------------------------------------- */
 /*  Config                                                                    */
@@ -292,6 +294,7 @@ function EmergencyDock({ visible }: { visible: boolean }) {
 /* -------------------------------------------------------------------------- */
 
 export function SiteNavbar({ mobileDock = true }: { mobileDock?: boolean }) {
+  const { lang, setLang } = useLanguage();
   const pathname = usePathname();
   const activeId = useActiveId(pathname);
 
@@ -540,7 +543,9 @@ export function SiteNavbar({ mobileDock = true }: { mobileDock?: boolean }) {
                           isServices ? "pl-4 pr-1" : "px-4"
                         } ${lit ? "text-white" : "text-white/60"}`}
                       >
-                        {item.label}
+                        {lang === "es"
+                          ? ES_COPY.nav[item.id as keyof typeof ES_COPY.nav] ?? item.label
+                          : item.label}
                       </Link>
                       {isServices && (
                         <button
@@ -568,6 +573,38 @@ export function SiteNavbar({ mobileDock = true }: { mobileDock?: boolean }) {
               </ul>
 
               <div className="ml-auto flex items-center gap-2 lg:ml-0">
+                {/* Language Switcher (EN | ES) */}
+                <div
+                  role="group"
+                  aria-label="Language switcher"
+                  className="inline-flex items-center rounded-lg border border-white/15 bg-white/5 p-0.5 text-[11.5px] font-semibold"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setLang("en")}
+                    aria-pressed={lang === "en"}
+                    className={`cursor-pointer rounded-md px-2 py-1 transition-colors ${
+                      lang === "en"
+                        ? "bg-[#F95E17] text-white"
+                        : "text-white/70 hover:text-white"
+                    }`}
+                  >
+                    EN
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLang("es")}
+                    aria-pressed={lang === "es"}
+                    className={`cursor-pointer rounded-md px-2 py-1 transition-colors ${
+                      lang === "es"
+                        ? "bg-[#F95E17] text-white"
+                        : "text-white/70 hover:text-white"
+                    }`}
+                  >
+                    ES
+                  </button>
+                </div>
+
                 {/* Desktop dispatch call-to-action */}
                 <a
                   href={CENTRAL_TOWING_INFO.phoneHref}

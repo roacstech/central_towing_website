@@ -3,6 +3,7 @@ import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { QuickActionForm } from "@/components/QuickActionForm";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
+import { LanguageProvider } from "@/components/LanguageProvider";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -32,9 +33,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${manrope.variable} ${inter.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-screen flex flex-col overflow-x-clip bg-white text-slate-800">
-        {children}
-        <QuickActionForm />
-        <CookieConsentBanner />
+        <LanguageProvider>
+          {children}
+          <QuickActionForm />
+          <CookieConsentBanner />
+        </LanguageProvider>
       </body>
     </html>
   );

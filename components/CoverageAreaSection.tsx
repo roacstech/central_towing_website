@@ -18,6 +18,8 @@ import {
 } from "@/data/minnesotaMapData";
 import { SectionHeader } from "@/components/SectionHeader";
 import { useScrollReveal } from "@/lib/useScrollReveal";
+import { useLanguage } from "@/components/LanguageProvider";
+import { ES_COPY } from "@/data/translationsEs";
 
 interface MapPinPlacement {
   name: string;
@@ -170,6 +172,8 @@ function TooltipCardContent({
 }
 
 export function CoverageAreaSection() {
+  const { lang } = useLanguage();
+  const isEs = lang === "es";
   const { ref: headerRef, isVisible: headerVisible } =
     useScrollReveal<HTMLDivElement>(0.12);
   const { ref: mapRef, isVisible: mapVisible } =
@@ -272,9 +276,9 @@ export function CoverageAreaSection() {
           }`}
         >
           <SectionHeader
-            headingLight="COVERAGE"
-            headingBold="AREA"
-            subCaption="Built for Minnesota roads."
+            headingLight={isEs ? ES_COPY.coverage.headingLight : "COVERAGE"}
+            headingBold={isEs ? ES_COPY.coverage.headingBold : "AREA"}
+            subCaption={isEs ? ES_COPY.coverage.subCaption : "Built for Minnesota roads."}
             align="left"
             theme="light"
             accent="blue"

@@ -24,6 +24,8 @@ import {
   SERVICES_LIST,
 } from "@/data/centralTowingContent";
 import { SiteNavbar } from "@/components/SiteNavbar";
+import { useLanguage } from "@/components/LanguageProvider";
+import { ES_COPY } from "@/data/translationsEs";
 
 const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]";
@@ -38,6 +40,8 @@ function iconFor(title: string) {
 }
 
 export function SiteNavbarHero() {
+  const { lang } = useLanguage();
+  const isEs = lang === "es";
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(true);
 
@@ -104,15 +108,15 @@ export function SiteNavbarHero() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF5A1F] opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF5A1F]" />
               </span>
-              {HERO_COPY.eyebrow}
+              {isEs ? ES_COPY.hero.eyebrow : HERO_COPY.eyebrow}
             </div>
 
             <h1 className="font-heading mt-5 text-[40px] font-bold leading-[1.06] tracking-[-0.02em] sm:text-[58px] lg:text-[72px]">
               <span style={rise(120)} className="hero-rise block">
-                {HERO_COPY.titleTop}
+                {isEs ? ES_COPY.hero.titleTop : HERO_COPY.titleTop}
               </span>
               <span style={rise(240)} className="hero-rise mt-1 block text-[#FF5A1F]">
-                {HERO_COPY.titleAccent}
+                {isEs ? ES_COPY.hero.titleAccent : HERO_COPY.titleAccent}
               </span>
             </h1>
 
@@ -120,7 +124,7 @@ export function SiteNavbarHero() {
               style={rise(380)}
               className="hero-rise mx-auto mt-5 max-w-2xl text-[16px] leading-relaxed text-white/85 sm:text-[18px]"
             >
-              {HERO_COPY.subtitle}
+              {isEs ? ES_COPY.hero.subtitle : HERO_COPY.subtitle}
             </p>
 
             <div
@@ -135,7 +139,9 @@ export function SiteNavbarHero() {
                   <PhoneCall className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
                 </span>
                 <span className="flex flex-col text-left leading-tight">
-                  <span className="text-xs font-medium text-white/80">Call now</span>
+                  <span className="text-xs font-medium text-white/80">
+                    {isEs ? ES_COPY.hero.callNow : "Call now"}
+                  </span>
                   <span className="text-lg font-bold tracking-tight">{CENTRAL_TOWING_INFO.phoneDisplay}</span>
                 </span>
               </a>
@@ -144,7 +150,7 @@ export function SiteNavbarHero() {
                 href="#quote"
                 className={`group inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-6 py-[18px] text-[15px] font-semibold text-white backdrop-blur-md transition-colors duration-300 hover:border-white/50 hover:bg-white/20 ${FOCUS}`}
               >
-                Request an upfront quote
+                {isEs ? ES_COPY.hero.requestQuote : "Request an upfront quote"}
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             </div>

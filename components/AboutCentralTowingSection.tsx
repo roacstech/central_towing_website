@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowLeftRight, ArrowRight, BadgeDollarSign, CalendarCheck, Clock } from "lucide-react";
 import { ABOUT_SECTION } from "@/data/centralTowingContent";
 import { SectionHeader } from "@/components/SectionHeader";
+import { useLanguage } from "@/components/LanguageProvider";
+import { ES_COPY } from "@/data/translationsEs";
 import { useScrollReveal } from "@/lib/useScrollReveal";
 
 /* -------------------------------------------------------------------------- */
@@ -130,6 +132,8 @@ function PhotoStack() {
 }
 
 export function AboutCentralTowingSection() {
+  const { lang } = useLanguage();
+  const isEs = lang === "es";
   const { ref: sectionRef, isVisible } = useScrollReveal<HTMLElement>(0.16);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const textRef = useRef<HTMLDivElement | null>(null);
@@ -168,7 +172,7 @@ export function AboutCentralTowingSection() {
     };
   }, []);
 
-  const paragraphWords = ABOUT_SECTION.paragraphs.map((p) => p.split(" "));
+  const paragraphWords = (isEs ? ES_COPY.aboutHome.paragraphs : ABOUT_SECTION.paragraphs).map((p) => p.split(" "));
   const totalWords = paragraphWords.reduce((sum, w) => sum + w.length, 0);
   let wordIndex = 0;
 
