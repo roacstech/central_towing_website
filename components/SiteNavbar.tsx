@@ -24,7 +24,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  ArrowUpRight, BatteryCharging, Bike, Car, ChevronDown, KeyRound,
+  ArrowUpRight, BatteryCharging, Bike, Car, ChevronDown, Globe, KeyRound,
   LifeBuoy, MapPin, Menu, PhoneCall, Truck, X,
 } from "lucide-react";
 import { CENTRAL_TOWING_INFO, SERVICES_LIST } from "@/data/centralTowingContent";
@@ -300,6 +300,7 @@ export function SiteNavbar({ mobileDock = true }: { mobileDock?: boolean }) {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [dockVisible, setDockVisible] = useState(false);
   const [hoverId, setHoverId] = useState<string | null>(null);
@@ -307,6 +308,7 @@ export function SiteNavbar({ mobileDock = true }: { mobileDock?: boolean }) {
 
   const navRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const langRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const itemRefs = useRef<Record<string, HTMLLIElement | null>>({});
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -373,6 +375,22 @@ export function SiteNavbar({ mobileDock = true }: { mobileDock?: boolean }) {
       document.removeEventListener("pointerdown", onPointerDown);
     };
   }, [servicesOpen, mobileOpen, closeAll]);
+
+  useEffect(() => {
+    if (!langOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLangOpen(false);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!langRef.current?.contains(e.target as Node)) setLangOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [langOpen]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -573,36 +591,68 @@ export function SiteNavbar({ mobileDock = true }: { mobileDock?: boolean }) {
               </ul>
 
               <div className="ml-auto flex items-center gap-2 lg:ml-0">
-                {/* Language Switcher (EN | ES) */}
-                <div
-                  role="group"
-                  aria-label="Language switcher"
-                  className="inline-flex items-center rounded-lg border border-white/15 bg-white/5 p-0.5 text-[11.5px] font-semibold"
-                >
+                {/* Language Switcher (Globe Dropdown) */}
+                <div ref={langRef} className="relative">
                   <button
                     type="button"
-                    onClick={() => setLang("en")}
-                    aria-pressed={lang === "en"}
-                    className={`cursor-pointer rounded-md px-2 py-1 transition-colors ${
-                      lang === "en"
-                        ? "bg-[#F95E17] text-white"
-                        : "text-white/70 hover:text-white"
-                    }`}
+                    onClick={() => setLangOpen((o) => !o)}
+                    aria-label="Select language"
+                    aria-expanded={langOpen}
+                    aria-haspopup="menu"
+                    className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white ${FOCUS}`}
                   >
-                    EN
+                    <Globe className="h-[18px] w-[18px]" />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setLang("es")}
-                    aria-pressed={lang === "es"}
-                    className={`cursor-pointer rounded-md px-2 py-1 transition-colors ${
-                      lang === "es"
-                        ? "bg-[#F95E17] text-white"
-                        : "text-white/70 hover:text-white"
-                    }`}
-                  >
-                    ES
-                  </button>
+
+                  {langOpen && (
+                    <div
+                      role="menu"
+                      aria-label="Language options"
+                      className="absolute right-0 top-full z-50 mt-2 w-28 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 text-sm text-slate-700 shadow-lg"
+                    >
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setLang("en");
+                          setLangOpen(false);
+                        }}
+                        className={`flex w-full cursor-pointer items-center justify-between px-3 py-2 text-left transition-colors hover:bg-slate-100 ${
+                          lang === "en" ? "font-semibold text-slate-950" : "text-slate-600"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          <svg className="h-3.5 w-5 shrink-0 rounded-[2px]" viewBox="0 0 20 14" aria-hidden="true">
+                            <rect width="20" height="14" fill="#B22234" />
+                            <path d="M0 2h20M0 4.67h20M0 7.33h20M0 10h20M0 12.67h20" stroke="#fff" strokeWidth="1.08" />
+                            <rect width="8.5" height="7.5" fill="#3C3B6E" />
+                          </svg>
+                          <span>EN</span>
+                        </span>
+                        {lang === "en" && <span className="text-xs text-slate-500">✓</span>}
+                      </button>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setLang("es");
+                          setLangOpen(false);
+                        }}
+                        className={`flex w-full cursor-pointer items-center justify-between px-3 py-2 text-left transition-colors hover:bg-slate-100 ${
+                          lang === "es" ? "font-semibold text-slate-950" : "text-slate-600"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          <svg className="h-3.5 w-5 shrink-0 rounded-[2px]" viewBox="0 0 20 14" aria-hidden="true">
+                            <rect width="20" height="14" fill="#AA151B" />
+                            <rect y="3.5" width="20" height="7" fill="#F1BF00" />
+                          </svg>
+                          <span>ES</span>
+                        </span>
+                        {lang === "es" && <span className="text-xs text-slate-500">✓</span>}
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 {/* Desktop dispatch call-to-action */}

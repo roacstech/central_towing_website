@@ -531,6 +531,142 @@ const EN_TO_ES: Record<string, string> = {
   "Contact Central Towing for professional towing and roadside assistance.":
     "Contacta a Central Towing para servicio profesional de grúa y asistencia vial.",
   "Or send an enquiry": "O envía una consulta",
+  "Fast, reliable towing and roadside help across Central Minnesota.":
+    "Grúa rápida y confiable y asistencia vial en todo Minnesota Central.",
+  "Dispatch is live, 24 hours a day": "Despacho en vivo, las 24 horas del día",
+  "Stuck right now?": "¿Varado ahora mismo?",
+  "Call and tell us what happened. We’ll send the right truck.":
+    "Llama y cuéntanos qué pasó. Enviaremos la grúa adecuada.",
+  "Call and tell us what happened. We'll send the right truck.":
+    "Llama y cuéntanos qué pasó. Enviaremos la grúa adecuada.",
+  "365-Day Emergency Dispatch": "Despacho de Emergencia 365 Días",
+  "View": "Ver",
+  "Drag": "Arrastrar",
+  "Yes. All-wheel-drive and 4WD vehicles should keep all four tires off the pavement unless dolly equipment is used. Tell dispatch your make and model so we send a flatbed carrier.":
+    "Sí. Los vehículos AWD y 4WD deben llevar las cuatro llantas fuera del pavimento a menos que se use dolly. Indica a despacho tu marca y modelo para enviar una plataforma.",
+  "Yes. Central Towing delivers your vehicle directly to the dealership, repair garage, body shop, or residential address you specify around St. Cloud or surrounding communities.":
+    "Sí. Central Towing entrega tu vehículo directamente en el concesionario, taller mecánico, taller de carrocería o domicilio que indiques en St. Cloud y comunidades cercanas.",
+  "Cost depends on your exact pickup location, towing distance, vehicle condition, and equipment required. Call (320) 309-3361 for an upfront phone quote whenever possible.":
+    "El costo depende de la ubicación exacta de recogida, distancia, estado del vehículo y equipo requerido. Llama al (320) 309-3361 para una cotización clara por teléfono.",
+  "Yes. Using commercial regulated jump packs paired with clean terminal hookups helps protect sensitive onboard control modules compared to rough vehicle-to-vehicle cables.":
+    "Sí. Usar arrancadores comerciales regulados con conexiones limpias ayuda a proteger los módulos electrónicos sensibles del vehículo frente a cables de auto a auto.",
+  "If your wheels have aftermarket or factory locking lug nuts, keep the key socket handy in the glovebox or center console before our technician arrives.":
+    "Si tus rines tienen birlos de seguridad de fábrica o aftermarket, ten el dado llave a la mano en la guantera o consola central antes de que llegue nuestro técnico.",
+  "Yes. Compact roadside packs allow us to service dead batteries even in tight parking stalls or covered ramps where a full flatbed cannot easily park.":
+    "Sí. Nuestros arrancadores portátiles compactos nos permiten atender baterías descargadas incluso en cajones estrechos o estacionamientos techados donde una plataforma no cabe fácilmente.",
+  "Prompt unlocking when cab doors auto-lock on pickups, fleet cargo vans, or job-site utility trucks.":
+    "Apertura rápida cuando las puertas se bloquean en pickups, vans de carga o camionetas utilitarias.",
+  "Pickup & Van Cabs": "Cabinas de Pickup y Van",
+  "Direct delivery of clean fuel enough to get your car safely off the highway to the nearest open service station.":
+    "Entrega directa de combustible limpio suficiente para llegar con seguridad a la gasolinera más cercana.",
+  "Direct Roadside Fill": "Carga Directa en Carretera",
+  "Quick roadside response during cold snaps when central locking triggers unexpectedly while engines warm up.":
+    "Respuesta rápida en frío extremo cuando el seguro central se activa inesperadamente mientras calienta el motor.",
+  "Quick Local Dispatch": "Despacho Local Rápido",
+  "Quick local dispatch anywhere across Waite Park retail corridors, downtown St. Cloud, Sartell, and St. Joseph.":
+    "Despacho local rápido en corredores comerciales de Waite Park, centro de St. Cloud, Sartell y St. Joseph.",
+  "All St. Cloud Lots": "Todos los Estacionamientos de St. Cloud",
+  "We deliver enough gasoline or diesel to get your vehicle safely moving off the roadside and to the closest open fuel station. Specify unleaded or diesel when calling dispatch.":
+    "Entregamos suficiente gasolina o diésel para mover tu vehículo de la carretera hasta la estación más cercana. Indica si es regular o diésel al llamar.",
+  "Once we unlock the door safely, many push-button vehicles still start by pressing the fob directly against the start button or emergency backup slot—we can help check on site.":
+    "Al abrir la puerta de forma segura, muchos vehículos de botón aún encienden presionando el control contra el botón de encendido—podemos ayudarte a verificarlo en el sitio.",
+  "Yes, a valid driver's license matching vehicle registration or authorization inside the vehicle helps protect vehicle owners from unauthorized access.":
+    "Sí, una licencia de conducir vigente que coincida con el registro o autorización dentro del vehículo protege a los propietarios contra accesos no autorizados.",
+  "Measured winch-cable pulls when soft springtime gravel or rural ditches trap tires off firm pavement.":
+    "Tracción medida con cable de winch cuando la grava blanda o zanjas rurales atrapan las llantas fuera del pavimento.",
+  "Measured Winch Force": "Fuerza de Winch Medida",
+  "Recovery skates and low-angle winching help load vehicles with damaged wheels, bent tie-rods, or locked brakes.":
+    "Patines de recuperación y winch de ángulo bajo para cargar vehículos con ruedas dañadas o frenos bloqueados.",
+  "Skate-Assisted Load": "Carga con Patines",
+  "Snatch-block rigging allows controlled directional pulls onto flatbed ramps with minimal frame strain.":
+    "El aparejo con polea permite tracciones direccionales controladas hacia la plataforma con mínimo esfuerzo al chasis.",
+  "Snatch-Block Rigging": "Aparejo con Polea",
+  "Careful low-speed repositioning away from curbs, bollards, or tight snow piles.":
+    "Reposicionamiento cuidadoso a baja velocidad lejos de banquetas, bolardos o montones de nieve.",
+  "Zero Secondary Scrape": "Cero Rayones Secundarios",
+  "No. Once safely back on firm ground, if your vehicle drives normally and shows no fluid leaks or steering warnings, you are free to drive away—paying only for the recovery service.":
+    "No. Una vez en terreno firme, si tu vehículo se maneja con normalidad y sin fugas ni alertas, puedes continuar tu camino—pagando solo la recuperación.",
+  "Yes. Central Towing provides 24/7 post-collision transport directly to the collision repair facility or lot you choose, and we provide clear documentation for insurance claims.":
+    "Sí. Central Towing ofrece traslado 24/7 tras un choque directo al taller o corralón que elijas, con documentación clara para tu aseguradora.",
+  "Mention your highway/milepost or landmark, whether your vehicle is upright, roughly how many feet off pavement it sits, and whether you are in snow, mud, or standing water.":
+    "Indica tu autopista o punto de referencia, si el vehículo está sobre sus llantas, qué tan lejos del pavimento se encuentra y si hay nieve, lodo o agua.",
+  "Matched wheel-lift clearances and weight ratings designed for heavily outfitted parcel, plumbing, HVAC, and electrical vans.":
+    "Alturas de wheel-lift y capacidades de peso diseñadas para vans equipadas de paquetería, plomería, HVAC y electricidad.",
+  "Matched Weight Rating": "Capacidad de Peso Adecuada",
+  "Class 4–5 dually chassis cabs, dump inserts, and utility-bed service trucks carrying tools or materials.":
+    "Chasis cabina doble rodado Clase 4–5, volteos y camionetas de servicio con herramientas o materiales.",
+  "Chassis & Utility Ready": "Listos para Chasis y Utilitarios",
+  "Careful overhang protection and rear-driveline preparation before transporting Class C campers and mid-size coaches.":
+    "Protección cuidadosa de voladizo y preparación de transmisión trasera antes de trasladar campers Clase C.",
+  "Overhang Protection": "Protección de Voladizo",
+  "Dependable movement for regional passenger shuttles, church vans, and commercial facility transport units.":
+    "Traslado confiable para shuttles regionales de pasajeros, vans de iglesia y unidades de transporte comercial.",
+  "Passenger Shuttle Care": "Cuidado de Shuttles de Pasajeros",
+  "Scheduled shop transfers helping Central Minnesota businesses minimize route downtime.":
+    "Traslados programados a taller que ayudan a empresas de Minnesota Central a reducir tiempos muertos.",
+  "Minimized Downtime": "Mínimo Tiempo Muerto",
+  "Not always, as long as total loaded weight stays within equipment limits. Let our dispatcher know roughly how heavily loaded the truck is when you call (320) 309-3361.":
+    "No siempre, siempre que el peso total cargado esté dentro de los límites del equipo. Indica a despacho qué tan cargado va el camión al llamar al (320) 309-3361.",
+  "Rates vary by truck weight class, distance, recovery setup (such as air-line hookups or driveshaft removal), and site access. Dispatch gives transparent pricing over the phone whenever conditions permit.":
+    "Las tarifas varían según clase de peso, distancia, preparación (conexión de aire o retiro de flecha) y acceso al sitio. Despacho da precios claros por teléfono.",
+  "Yes. Central Towing dispatches 24 hours a day, 365 days a year—including overnights, weekends, and holidays across St. Cloud and nearby communities.":
+    "Sí. Central Towing atiende las 24 horas, los 365 días del año—incluyendo madrugadas, fines de semana y días festivos en St. Cloud y alrededores.",
+  "Balanced upright wheel-chock stabilization and multi-point tension straps protecting wide saddlebags and chrome trim.":
+    "Estabilización vertical con calzo de rueda y correas multipunto que protegen alforjas anchas y cromo.",
+  "Front Wheel Chocked": "Rueda Delantera Calzada",
+  "Clean strap clearance around delicate lower fairings, handlebars, and brake lines during low-angle deck loading.":
+    "Espacio limpio para correas alrededor de carenados, manillares y líneas de freno al cargar en plataforma.",
+  "Fleece Soft-Straps": "Correas Suaves de Felpa",
+  "Immediate highway pickup along I-94, Highway 10, and scenic Mississippi River routes when a rear tire loses air.":
+    "Recogida inmediata en I-94, Highway 10 y rutas del río Mississippi cuando una llanta trasera pierde aire.",
+  "Low-Angle Flatbed": "Plataforma de Ángulo Bajo",
+  "Scheduled transport cleanly between your St. Cloud garage and regional motorcycle repair specialists.":
+    "Traslado programado entre tu cochera en St. Cloud y especialistas regionales en reparación de motos.",
+  "Shop-to-Garage Care": "Cuidado de Taller a Cochera",
+  "Gentle manual ramp loading and balance stabilization for non-running vintage bikes and custom builds.":
+    "Carga manual suave por rampa y estabilización para motos clásicas o personalizadas que no encienden.",
+  "Upright Balance Load": "Carga Vertical Balanceada",
+  "Prompt dispatch year-round whenever sudden rain or early snow makes riding unsafe.":
+    "Despacho rápido todo el año cuando la lluvia repentina o nieve temprana hacen inseguro rodar.",
+  "Year-Round Dispatch": "Despacho Todo el Año",
+  "No. Motorcycles require stable upright deck support using flatbeds paired with front-wheel stabilization and padded soft-strap loops rather than hook-and-chain setups.":
+    "No. Las motocicletas requieren soporte vertical estable en plataforma con calzo delantero y correas acolchadas en lugar de cadenas o ganchos.",
+  "We route soft fleece-lined loops carefully around rigid triple-tree or lower frame mounts specifically to clear switch housings, brake cables, fuel tanks, and painted fairings.":
+    "Pasamos correas suaves con felpa por puntos rígidos del chasis o tija para librar controles, cables de freno, tanque y carenados pintados.",
+  "Yes. Low-angle hydraulic flatbed decks and heavy-rated wheel tie-downs easily support large touring cruisers, baggers, and full-dress bikes.":
+    "Sí. Las plataformas hidráulicas de ángulo bajo y amarres de alta capacidad soportan sin problema cruisers grandes, baggers y motos touring.",
+  "Ask dispatch when calling (320) 309-3361 about passenger cab space or timing coordination with your St. Cloud motorcycle service shop.":
+    "Pregunta a despacho al llamar al (320) 309-3361 sobre espacio en cabina o coordinación de horario con tu taller de motos en St. Cloud.",
+  "Full-deck flatbed loading prevents transmission and transfer-case damage on all-wheel-drive cars, utility vehicles, and pickups.":
+    "La carga completa en plataforma evita daños a la transmisión y caja de transferencia en autos AWD, utilitarios y pickups.",
+  "Zero-Drivetrain Strain": "Cero Esfuerzo en Transmisión",
+  "Matched rollback load angles and clean wheel-strap securement built for modern family crossovers and utility vehicles.":
+    "Ángulos de carga adecuados y sujeción limpia con correas de llanta para crossovers familiares y utilitarios modernos.",
+  "Rollback Loading": "Carga en Plataforma",
+  "Gradual ramp extensions and wooden approach cribbing help load sports sedans and low front splitters safely.":
+    "Extensiones graduales de rampa y calzas de madera ayudan a cargar sedanes deportivos y vehículos bajos con seguridad.",
+  "Specialist Equipment": "Equipo Especializado",
+  "Non-emergency daytime transport between homes, body shops, alignment centers, and St. Cloud service bays.":
+    "Traslado diurno programado entre domicilios, talleres de carrocería, alineación y centros de servicio en St. Cloud.",
+  "Planned Booking": "Reserva Programada",
+  "Compact maneuvering and clean extraction from tight apartment parking lots, residential driveways, or business complexes.":
+    "Maniobra compacta y extracción limpia en estacionamientos estrechos de departamentos, cocheras o complejos comerciales.",
+  "Tight-Space Extraction": "Extracción en Espacios Reducidos",
+  "High-cranking commercial jump packs designed to wake stubborn car, SUV, and pickup batteries during harsh winters.":
+    "Arrancadores comerciales de alto amperaje diseñados para encender baterías difíciles de autos, SUVs y pickups en inviernos severos.",
+  "High-Amperage Packs": "Bancos de Alto Amperaje",
+  "Clean polarity-protected jump-starts at office parking lots, grocery centers, campuses, and residential garages.":
+    "Paso de corriente limpio con protección de polaridad en oficinas, supermercados, campus y cocheras.",
+  "Polarity Protected": "Protección de Polaridad",
+  "Floor-jack elevation, clean lug torque, and mounting of your spare or donut wheel safely away from curb traffic.":
+    "Elevación con gato de piso, torque limpio de birlos e instalación segura de tu llanta de repuesto lejos del tráfico.",
+  "Calibrated Torque": "Torque Calibrado",
+  "Heavy-gauge 12V jumper service suited for full-size pickup engines and commercial work vans.":
+    "Servicio de corriente 12V de calibre pesado ideal para motores de pickups grandes y vans de trabajo.",
+  "12V Heavy-Gauge": "12V Calibre Pesado",
+  "If your vehicle has two flats or no usable spare, our dispatch team can arrange safe transport straight to a tire center.":
+    "Si tu vehículo tiene dos llantas ponchadas o no tiene repuesto útil, despacho coordina el traslado seguro directo a una llantera.",
+  "Direct Tow Ready": "Listo para Grúa Directa",
   "Included": "Incluido",
   "Equipment": "Equipo",
   "Why Us": "Por Qué Nosotros",
@@ -608,14 +744,25 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    applyLanguageToDom(lang);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const scheduleApply = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        applyLanguageToDom(lang);
+      }, 50);
+    };
+
+    scheduleApply();
     const observer = new MutationObserver(() => {
       if (lang === "es") {
-        applyLanguageToDom("es");
+        scheduleApply();
       }
     });
     observer.observe(document.body, { childList: true, subtree: true });
-    return () => observer.disconnect();
+    return () => {
+      if (timer) clearTimeout(timer);
+      observer.disconnect();
+    };
   }, [lang]);
 
   const setLang = (next: SiteLang) => {
