@@ -10,6 +10,8 @@ import { CENTRAL_TOWING_INFO, SERVICES_LIST } from "@/data/centralTowingContent"
 
 // Pages that already have a full form
 const HIDDEN_ON = ["/contact"];
+const AUTO_POPUP_KEY = "central_towing_booking_popup_shown";
+const AUTO_POPUP_DELAY_MS = 7000;
 
 const SERVICES = [
   { title: "Light-Duty Towing", icon: Car },
@@ -45,12 +47,46 @@ export function QuickActionForm() {
 
   const set = (key: keyof typeof EMPTY, value: string) => setForm((f) => ({ ...f, [key]: value }));
 
+  const markPopupHandled = () => {
+    try {
+      sessionStorage.setItem(AUTO_POPUP_KEY, "1");
+    } catch {
+      // ignore storage errors
+    }
+  };
+
   const openPanel = () => {
+    markPopupHandled();
     // On a service page, preselect that service
     const current = SERVICES_LIST.find((s) => pathname === `/services/${s.slug}`);
     if (current && SERVICES.some((s) => s.title === current.title)) set("service", current.title);
     setOpen(true);
   };
+
+  const closePanel = () => {
+    markPopupHandled();
+    setOpen(false);
+  };
+
+  useEffect(() => {
+    if (HIDDEN_ON.includes(pathname)) return;
+    try {
+      if (sessionStorage.getItem(AUTO_POPUP_KEY) === "1") return;
+    } catch {
+      // ignore storage errors
+    }
+
+    const timer = setTimeout(() => {
+      markPopupHandled();
+      const current = SERVICES_LIST.find((s) => pathname === `/services/${s.slug}`);
+      if (current && SERVICES.some((s) => s.title === current.title)) {
+        setForm((f) => ({ ...f, service: current.title }));
+      }
+      setOpen(true);
+    }, AUTO_POPUP_DELAY_MS);
+
+    return () => clearTimeout(timer);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -98,7 +134,7 @@ export function QuickActionForm() {
 
     setStatus("sending");
     try {
-      const res = await fetch("/api/quick-request", {
+      const res = await fetch("/api/contact/quick-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, page: pathname }),
@@ -135,7 +171,7 @@ export function QuickActionForm() {
 
       {/* Backdrop + Compact Popover Expanding From Bottom-Right Button (Zero Scroll) */}
       <div
-        onClick={() => setOpen(false)}
+        onClick={closePanel}
         aria-hidden="true"
         className={`fixed inset-0 z-40 cursor-pointer bg-[#141C20]/35 backdrop-blur-[2px] transition-opacity duration-300 ${open ? "visible opacity-100" : "invisible opacity-0 pointer-events-none"}`}
       />
@@ -158,7 +194,7 @@ export function QuickActionForm() {
             </div>
             <h2 className="mt-0.5 font-heading text-lg font-bold tracking-tight">Request a Tow</h2>
           </div>
-          <button ref={closeRef} type="button" onClick={() => setOpen(false)} aria-label="Close" className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition hover:rotate-90 hover:bg-[#F95E17] ${FOCUS}`}>
+          <button ref={closeRef} type="button" onClick={closePanel} aria-label="Close" className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition hover:rotate-90 hover:bg-[#F95E17] ${FOCUS}`}>
             <X className="h-4 w-4" />
           </button>
         </div>
